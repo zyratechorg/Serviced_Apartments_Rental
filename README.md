@@ -1,0 +1,2 @@
+# Serviced_Apartments_Rental
+Automated website repository for Serviced_Apartments_Rental
