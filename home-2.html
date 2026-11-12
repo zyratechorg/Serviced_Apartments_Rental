@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StayNest Home 2 — Modern Urban Hospitality | Stay Longer. Live Better.</title>
+  <meta name="description" content="Explore StayNest Home 2: Bold contemporary urban hospitality with split-screen residences, quick demo search, and horizontal showcase.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link id="snBootstrapCss" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/navbar.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+
+  <!-- Signature Airbnb-Inspired Magnetic Word Navbar -->
+  <header id="snNavbar" class="sn-navbar">
+    <div class="sn-container sn-nav-inner">
+      <a href="index.html" class="sn-brand" aria-label="StayNest Home">
+        <img src="assets/img/logo.svg" alt="StayNest" class="logo-for-light">
+        <img src="assets/img/logo-dark.svg" alt="StayNest" class="logo-for-dark">
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul id="snMagNav" class="sn-mag-nav">
+          <li class="sn-mag-item sn-home-switch-wrap">
+            <a href="home-2.html" class="mag-link is-active" data-nav-key="home" data-nav-num="01" data-nav-title="Home">
+              <svg class="mag-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="11" r="8" fill="#B99A67" fill-opacity="0.22" stroke="#B99A67" stroke-width="1.6"/><path d="M5 11h14M12 3a11 11 0 0 1 0 16M12 3a11 11 0 0 0 0 16M9 21h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span data-i18n="nav.home">Home</span>
+              <span class="mag-index">01</span>
+            </a>
+            <div class="sn-home-menu" role="menu">
+              <a href="index.html" data-i18n="nav.home1">Home 1 — Editorial Luxury Living<span>Magazine hospitality experience</span></a>
+              <a href="home-2.html" class="is-active" data-i18n="nav.home2">Home 2 — Modern Urban Hospitality<span>Split hero &amp; horizontal showcase</span></a>
+            </div>
+          </li>
+          <li class="sn-mag-item"><a href="about.html" class="mag-link" data-nav-key="about" data-nav-num="02" data-nav-title="About"><svg class="mag-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 11.5L12 4l8 7.5V20H4v-8.5z" fill="#515B4D" fill-opacity="0.2" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><rect x="9.5" y="13.5" width="5" height="6.5" fill="#B99A67" stroke="currentColor" stroke-width="1.4"/></svg><span data-i18n="nav.about">About</span><span class="mag-index">02</span></a></li>
+          <li class="sn-mag-item"><a href="services.html" class="mag-link" data-nav-key="services" data-nav-num="03" data-nav-title="Services"><svg class="mag-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 17a7 7 0 0 1 14 0H5z" fill="#858780" fill-opacity="0.25" stroke="currentColor" stroke-width="1.5"/><path d="M12 7V5m-2 0h4M3 19.5h18" stroke="#B99A67" stroke-width="1.6" stroke-linecap="round"/></svg><span data-i18n="nav.services">Services</span><span class="mag-index">03</span></a></li>
+          <li class="sn-mag-item"><a href="apartments.html" class="mag-link" data-nav-key="apartments" data-nav-num="04" data-nav-title="Apartments"><svg class="mag-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2" fill="#B99A67" fill-opacity="0.2" stroke="currentColor" stroke-width="1.5"/><path d="M8 9h2m4 0h2M8 13h2m4 0h2M10 20v-4h4v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span data-i18n="nav.apartments">Apartments</span><span class="mag-index">04</span></a></li>
+          <li class="sn-mag-item"><a href="pricing.html" class="mag-link" data-nav-key="pricing" data-nav-num="05" data-nav-title="Pricing"><svg class="mag-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9.5" cy="14" r="4.5" fill="#B99A67" fill-opacity="0.28" stroke="currentColor" stroke-width="1.5"/><path d="M13 11l6-6m0 0v3.5M19 5h-3.5" stroke="#B99A67" stroke-width="1.6" stroke-linecap="round"/></svg><span data-i18n="nav.pricing">Pricing</span><span class="mag-index">05</span></a></li>
+          <li class="sn-mag-item"><a href="contact.html" class="mag-link" data-nav-key="contact" data-nav-num="06" data-nav-title="Contact"><svg class="mag-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2" fill="#515B4D" fill-opacity="0.18" stroke="currentColor" stroke-width="1.5"/><path d="M4 7l8 6 8-6" stroke="#B99A67" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="nav.contact">Contact</span><span class="mag-index">06</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="sn-nav-right">
+        <a href="apartments.html" class="sn-nav-cta" data-i18n="nav.book">Book a stay</a>
+        <a href="login.html" class="sn-circle-icon-btn" title="Guest Portal" aria-label="Guest Portal"><i data-lucide="user" style="width:18px;height:18px;"></i></a>
+        <button id="snDesktopMenuBtn" type="button" class="sn-circle-icon-btn" aria-label="Open menu and preferences" aria-expanded="false"><i data-lucide="menu" style="width:18px;height:18px;"></i></button>
+        <div id="snDesktopPopover" class="sn-desktop-popover" role="menu">
+          <a href="index.html" class="sn-popover-link"><span data-i18n="nav.home1">Home 1 — Editorial</span><i data-lucide="sparkles" style="width:15px;height:15px;color:var(--sn-gold);"></i></a>
+          <a href="home-2.html" class="sn-popover-link"><span data-i18n="nav.home2">Home 2 — Urban Split</span><i data-lucide="layout" style="width:15px;height:15px;color:var(--sn-gold);"></i></a>
+          <div class="sn-popover-divider"></div>
+          <button type="button" class="sn-popover-link" data-theme-toggle><span>Theme: <strong data-theme-label>Dark</strong></span><i data-lucide="moon" style="width:15px;height:15px;"></i></button>
+          <button type="button" class="sn-popover-link" data-dir-toggle><span>Direction: <strong data-dir-label>RTL</strong></span><i data-lucide="arrow-left-right" style="width:15px;height:15px;"></i></button>
+          <div class="sn-popover-divider"></div>
+          <a href="dashboard.html" class="sn-popover-link"><span>Guest Dashboard</span><i data-lucide="layout-dashboard" style="width:15px;height:15px;"></i></a>
+          <a href="login.html" class="sn-popover-link"><span>Guest Login</span><i data-lucide="log-in" style="width:15px;height:15px;"></i></a>
+          <a href="register.html" class="sn-popover-link"><span>Create Account</span><i data-lucide="user-plus" style="width:15px;height:15px;"></i></a>
+        </div>
+      </div>
+
+      <button id="snHamburger" class="sn-hamburger" type="button" aria-label="Open menu" aria-expanded="false"><i data-lucide="menu" style="width:20px;height:20px;"></i></button>
+    </div>
+  </header>
+
+  <div id="snMagPreview" class="sn-mag-preview" aria-hidden="true">
+    <img id="snMagPreviewImg" class="sn-mag-preview-img" src="https://images.pexels.com/photos/38975400/pexels-photo-38975400.jpeg?auto=compress&cs=tinysrgb&w=600" alt="">
+    <div class="sn-mag-preview-meta">
+      <span id="snMagPreviewLabel">Home 2</span>
+      <span id="snMagPreviewNum" class="sn-mag-preview-num">01</span>
+    </div>
+  </div>
+
+  <div id="snMobileDrawer" class="sn-mobile-drawer" aria-hidden="true">
+    <div class="sn-drawer-header">
+      <a href="index.html" class="sn-brand">
+        <img src="assets/img/logo.svg" alt="StayNest" class="logo-for-light">
+        <img src="assets/img/logo-dark.svg" alt="StayNest" class="logo-for-dark">
+      </a>
+      <button id="snDrawerClose" class="sn-hamburger" style="display:inline-flex;" type="button" aria-label="Close menu">
+        <i data-lucide="x" style="width:22px;height:22px;"></i>
+      </button>
+    </div>
+    <ul class="sn-drawer-links">
+      <li>
+        <button type="button" class="sn-drawer-link is-active" data-drawer-submenu-btn="drawerHomeSub2" aria-expanded="true">
+          <span data-i18n="nav.home">Home</span>
+          <i data-lucide="chevron-down" style="width:20px;height:20px;"></i>
+        </button>
+        <div id="drawerHomeSub2" class="sn-drawer-submenu is-open">
+          <a href="index.html" data-i18n="nav.home1">Home 1 — Editorial Luxury Living</a>
+          <a href="home-2.html" class="is-active" data-i18n="nav.home2">Home 2 — Modern Urban Hospitality</a>
+        </div>
+      </li>
+      <li><a href="about.html" class="sn-drawer-link" data-i18n="nav.about">About</a></li>
+      <li><a href="services.html" class="sn-drawer-link" data-i18n="nav.services">Services</a></li>
+      <li><a href="apartments.html" class="sn-drawer-link" data-i18n="nav.apartments">Apartments</a></li>
+      <li><a href="pricing.html" class="sn-drawer-link" data-i18n="nav.pricing">Pricing</a></li>
+      <li><a href="contact.html" class="sn-drawer-link" data-i18n="nav.contact">Contact</a></li>
+    </ul>
+    <div class="sn-drawer-controls">
+      <div class="sn-drawer-toggles">
+        <button type="button" class="sn-drawer-toggle-btn" data-theme-toggle><i data-lucide="moon" style="width:16px;height:16px;"></i><span data-theme-label>Dark</span> Mode</button>
+        <button type="button" class="sn-drawer-toggle-btn" data-dir-toggle><i data-lucide="arrow-left-right" style="width:16px;height:16px;"></i><span data-dir-label>RTL</span> Direction</button>
+      </div>
+      <a href="apartments.html" class="sn-btn sn-btn-gold w-100" data-i18n="nav.book">Book a Stay</a>
+      <div class="d-grid gap-2" style="grid-template-columns:1fr 1fr;">
+        <a href="login.html" class="sn-btn sn-btn-outline w-100">Guest Login</a>
+        <a href="dashboard.html" class="sn-btn sn-btn-primary w-100">Guest Dashboard</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: SPLIT HERO -->
+  <section class="sn-hero-h2-split">
+    <canvas id="hero2ThreeCanvas" aria-hidden="true" style="opacity:0.25;"></canvas>
+    <div class="sn-container position-relative" style="z-index:2;">
+      <div class="sn-split-hero-grid">
+        <div>
+          <span class="sn-eyebrow sn-gsap-hero">Modern Urban Hospitality</span>
+          <h1 class="sn-h1 sn-gsap-hero">Live Well.<br>Stay Your Way.</h1>
+          <p class="sn-lead mb-4 sn-gsap-hero">
+            Beautifully designed apartments for business trips, extended stays and everyday escapes.
+          </p>
+          <div class="d-flex flex-wrap gap-3 mb-4 sn-gsap-hero">
+            <a href="#h2Signature" class="sn-btn sn-btn-primary">Discover Stays</a>
+            <a href="apartments.html" class="sn-btn sn-btn-outline">Find Your Apartment</a>
+          </div>
+          <div class="d-flex flex-wrap gap-4 pt-3 border-top sn-gsap-hero" style="border-color:var(--border-subtle)!important;">
+            <div><strong class="d-block fs-4" style="font-family:var(--font-serif);">4 Cities</strong><span class="small text-muted">Sample Destinations</span></div>
+            <div><strong class="d-block fs-4" style="font-family:var(--font-serif);">6 Categories</strong><span class="small text-muted">Studio to Penthouse</span></div>
+            <div><strong class="d-block fs-4" style="font-family:var(--font-serif);">24/7 Portal</strong><span class="small text-muted">Demo Guest Care</span></div>
+          </div>
+        </div>
+
+        <div class="sn-split-visual sn-gsap-hero">
+          <div class="sn-split-img-wrap">
+            <img src="https://images.pexels.com/photos/38975400/pexels-photo-38975400.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Contemporary architectural apartment living space">
+          </div>
+          <div class="sn-floating-avail-card">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <span class="sn-badge sn-badge-gold">Demo Availability</span>
+              <span class="small text-muted">London · W1</span>
+            </div>
+            <h5 class="sn-h3 mb-1" style="font-size:1.25rem;">Mayfair Urban Loft</h5>
+            <p class="small text-secondary mb-2">From $295 / night (Illustrative) · Fiber Wi-Fi &amp; Study</p>
+            <a href="apartments.html?apt=apt-executive" class="small fw-semibold" style="color:var(--sn-gold);">Inspect Sample Suite →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: QUICK APARTMENT SEARCH (DEMO MODE) -->
+  <section class="pb-5">
+    <div class="sn-container">
+      <div class="sn-search-bar-card" data-aos="fade-up">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+          <h2 class="sn-h3 mb-0">Quick Apartment Search</h2>
+          <span class="sn-badge">Works in Demo Mode</span>
+        </div>
+        <form id="snHome2SearchForm" class="sn-search-grid">
+          <div>
+            <label class="sn-label" for="h2Dest">Destination</label>
+            <select id="h2Dest" class="sn-select">
+              <option value="">All Sample Cities</option>
+              <option value="London">London</option>
+              <option value="Dubai">Dubai</option>
+              <option value="New York">New York</option>
+              <option value="Paris">Paris</option>
+            </select>
+          </div>
+          <div>
+            <label class="sn-label" for="h2CheckIn">Check-in Date</label>
+            <input type="date" id="h2CheckIn" class="sn-input">
+          </div>
+          <div>
+            <label class="sn-label" for="h2CheckOut">Check-out Date</label>
+            <input type="date" id="h2CheckOut" class="sn-input">
+          </div>
+          <div>
+            <label class="sn-label" for="h2Guests">Guests</label>
+            <select id="h2Guests" class="sn-select">
+              <option value="1">1 Guest</option>
+              <option value="2">2 Guests</option>
+              <option value="4">4 Guests</option>
+              <option value="6">6 Guests</option>
+            </select>
+          </div>
+          <div>
+            <label class="sn-label" for="h2Type">Apartment Type</label>
+            <select id="h2Type" class="sn-select">
+              <option value="">Any Category</option>
+              <option value="Studio">Studio</option>
+              <option value="One Bedroom">One Bedroom</option>
+              <option value="Two Bedroom">Two Bedroom</option>
+              <option value="Executive">Executive</option>
+              <option value="Family">Family</option>
+              <option value="Penthouse">Penthouse</option>
+            </select>
+          </div>
+          <div>
+            <button type="submit" class="sn-btn sn-btn-primary w-100">Find Apartments</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: SIGNATURE COLLECTION (HORIZONTAL SHOWCASE) -->
+  <section id="h2Signature" class="sn-section sn-section-alt">
+    <div class="sn-container">
+      <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4 sn-gsap-reveal">
+        <div>
+          <span class="sn-eyebrow">Signature Collection</span>
+          <h2 class="sn-h2 mb-0">Horizontal Architectural Showcase</h2>
+        </div>
+        <a href="apartments.html" class="sn-btn sn-btn-outline">View Full Catalog</a>
+      </div>
+
+      <div class="sn-hscroll-track">
+        <article class="sn-card sn-hscroll-card">
+          <div class="sn-card-media"><img src="https://images.pexels.com/photos/4740494/pexels-photo-4740494.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Urban Studio apartment" loading="lazy"></div>
+          <div class="sn-card-body">
+            <span class="sn-badge sn-badge-gold align-self-start mb-2">London · Mayfair</span>
+            <h3 class="sn-h3 mb-1">Urban Studio</h3>
+            <p class="small text-secondary mb-3">Compact architectural living with bespoke oak millwork and study nook.</p>
+            <div class="sn-card-footer-actions">
+              <span class="fw-bold">$185 <small class="text-muted fw-normal">/ night (Demo)</small></span>
+              <button type="button" class="sn-btn sn-btn-outline py-2 px-3 sn-view-apt-btn" data-apt-id="apt-studio">Inspect</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="sn-card sn-hscroll-card">
+          <div class="sn-card-media"><img src="https://images.pexels.com/photos/7587828/pexels-photo-7587828.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Executive Suite apartment" loading="lazy"></div>
+          <div class="sn-card-body">
+            <span class="sn-badge sn-badge-gold align-self-start mb-2">London · Canary Wharf</span>
+            <h3 class="sn-h3 mb-1">Executive Suite</h3>
+            <p class="small text-secondary mb-3">Dedicated acoustic study room paired with calm king-suite proportions.</p>
+            <div class="sn-card-footer-actions">
+              <span class="fw-bold">$295 <small class="text-muted fw-normal">/ night (Demo)</small></span>
+              <button type="button" class="sn-btn sn-btn-outline py-2 px-3 sn-view-apt-btn" data-apt-id="apt-executive">Inspect</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="sn-card sn-hscroll-card">
+          <div class="sn-card-media"><img src="https://images.pexels.com/photos/33058942/pexels-photo-33058942.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Family Residence apartment" loading="lazy"></div>
+          <div class="sn-card-body">
+            <span class="sn-badge sn-badge-gold align-self-start mb-2">Dubai · Marina</span>
+            <h3 class="sn-h3 mb-1">Family Residence</h3>
+            <p class="small text-secondary mb-3">Three-bedroom sanctuary with open culinary island and waterfront terrace.</p>
+            <div class="sn-card-footer-actions">
+              <span class="fw-bold">$430 <small class="text-muted fw-normal">/ night (Demo)</small></span>
+              <button type="button" class="sn-btn sn-btn-outline py-2 px-3 sn-view-apt-btn" data-apt-id="apt-family">Inspect</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="sn-card sn-hscroll-card">
+          <div class="sn-card-media"><img src="https://images.pexels.com/photos/20418771/pexels-photo-20418771.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Premium Penthouse" loading="lazy"></div>
+          <div class="sn-card-body">
+            <span class="sn-badge sn-badge-gold align-self-start mb-2">Dubai · Downtown</span>
+            <h3 class="sn-h3 mb-1">Premium Penthouse</h3>
+            <p class="small text-secondary mb-3">Top-floor panoramic living with wraparound terrace and private concierge.</p>
+            <div class="sn-card-footer-actions">
+              <span class="fw-bold">$680 <small class="text-muted fw-normal">/ night (Demo)</small></span>
+              <button type="button" class="sn-btn sn-btn-outline py-2 px-3 sn-view-apt-btn" data-apt-id="apt-penthouse">Inspect</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: DESIGNED FOR EVERY KIND OF STAY (4 DISTINCT ARRANGEMENTS) -->
+  <section class="sn-section">
+    <div class="sn-container">
+      <div class="sn-section-header sn-gsap-reveal">
+        <span class="sn-eyebrow">Tailored Purposes</span>
+        <h2 class="sn-h2">Designed for Every Kind of Stay</h2>
+      </div>
+
+      <div class="sn-stay-type-row" data-aos="fade-up">
+        <div class="sn-stay-type-media"><img src="https://images.pexels.com/photos/36123565/pexels-photo-36123565.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Business stays workspace" loading="lazy"></div>
+        <div>
+          <span class="sn-eyebrow">01 · Corporate Mobility</span>
+          <h3 class="sn-h2">Business Stays</h3>
+          <p class="sn-lead">Quiet study zones, fast fiber connectivity, and streamlined monthly demo invoicing near commercial hubs.</p>
+          <a href="apartments.html?type=Executive" class="sn-btn sn-btn-outline mt-2">Explore Executive Suites</a>
+        </div>
+      </div>
+
+      <div class="sn-stay-type-row" data-aos="fade-up">
+        <div class="order-md-2 sn-stay-type-media"><img src="https://images.pexels.com/photos/7195739/pexels-photo-7195739.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Family dining area" loading="lazy"></div>
+        <div class="order-md-1">
+          <span class="sn-eyebrow">02 · Together at Ease</span>
+          <h3 class="sn-h2">Family Stays</h3>
+          <p class="sn-lead">Multi-bedroom floor plans with full kitchens, in-suite laundry, and neighborhood parks steps away.</p>
+          <a href="apartments.html?type=Family" class="sn-btn sn-btn-outline mt-2">Explore Family Residences</a>
+        </div>
+      </div>
+
+      <div class="sn-stay-type-row" data-aos="fade-up">
+        <div class="sn-stay-type-media"><img src="https://images.pexels.com/photos/12913382/pexels-photo-12913382.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Extended stay serene bedroom" loading="lazy"></div>
+        <div>
+          <span class="sn-eyebrow">03 · Month-to-Month Calm</span>
+          <h3 class="sn-h2">Extended Stays</h3>
+          <p class="sn-lead">Unpack once into generous storage, weekly linen refresh, and progressive long-stay demo pricing.</p>
+          <a href="pricing.html" class="sn-btn sn-btn-outline mt-2">View Monthly Packages</a>
+        </div>
+      </div>
+
+      <div class="sn-stay-type-row" data-aos="fade-up">
+        <div class="order-md-2 sn-stay-type-media"><img src="https://images.pexels.com/photos/8381834/pexels-photo-8381834.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Weekend getaway spa bath" loading="lazy"></div>
+        <div class="order-md-1">
+          <span class="sn-eyebrow">04 · Urban Reset</span>
+          <h3 class="sn-h2">Weekend Getaways</h3>
+          <p class="sn-lead">Boutique residential privacy for city breaks—enjoy morning espresso on your balcony without lobby crowds.</p>
+          <a href="apartments.html?type=One+Bedroom" class="sn-btn sn-btn-outline mt-2">Explore Boutique Suites</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: STAYNEST ADVANTAGE -->
+  <section class="sn-section sn-section-dark">
+    <div class="sn-container">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-5">
+          <span class="sn-eyebrow">The StayNest Advantage</span>
+          <h2 class="sn-h2 text-white">Built Around Modern Urban Rhythm</h2>
+          <p class="small text-light opacity-75">Five foundational commitments connecting residential architecture with effortless guest care.</p>
+        </div>
+        <div class="col-lg-7">
+          <div class="row g-3">
+            <div class="col-sm-6"><div class="p-3 border rounded-3" style="border-color:rgba(246,243,237,0.16)!important;"><strong class="d-block mb-1" style="color:var(--sn-gold);">01 · Flexible Durations</strong><span class="small opacity-75">Nightly, weekly, or monthly stays.</span></div></div>
+            <div class="col-sm-6"><div class="p-3 border rounded-3" style="border-color:rgba(246,243,237,0.16)!important;"><strong class="d-block mb-1" style="color:var(--sn-gold);">02 · Fully Furnished</strong><span class="small opacity-75">Bespoke furniture, kitchens &amp; linens.</span></div></div>
+            <div class="col-sm-6"><div class="p-3 border rounded-3" style="border-color:rgba(246,243,237,0.16)!important;"><strong class="d-block mb-1" style="color:var(--sn-gold);">03 · Work-Friendly Spaces</strong><span class="small opacity-75">Quiet desks &amp; high-speed Wi-Fi.</span></div></div>
+            <div class="col-sm-6"><div class="p-3 border rounded-3" style="border-color:rgba(246,243,237,0.16)!important;"><strong class="d-block mb-1" style="color:var(--sn-gold);">04 · Guest Services</strong><span class="small opacity-75">Housekeeping, laundry &amp; transfers.</span></div></div>
+            <div class="col-12"><div class="p-3 border rounded-3" style="border-color:rgba(246,243,237,0.16)!important;"><strong class="d-block mb-1" style="color:var(--sn-gold);">05 · Convenient Locations</strong><span class="small opacity-75">Prime urban blocks in London, Dubai, New York &amp; Paris (Demo).</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: OUR SPACES IN FOCUS (IMAGE-FIRST GALLERY) -->
+  <section class="sn-section">
+    <div class="sn-container">
+      <div class="sn-section-header sn-gsap-reveal">
+        <span class="sn-eyebrow">Our Spaces in Focus</span>
+        <h2 class="sn-h2">Materiality, Light &amp; Proportion</h2>
+      </div>
+      <div class="sn-card-grid-2">
+        <div class="sn-gallery-card" data-aos="fade-up">
+          <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=85" alt="Warm architectural lounge" loading="lazy">
+          <div class="sn-gallery-caption">Sunlit Living Salons</div>
+        </div>
+        <div class="sn-gallery-card" data-aos="fade-up" data-aos-delay="80">
+          <img src="https://images.pexels.com/photos/7166645/pexels-photo-7166645.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Contemporary chef kitchen" loading="lazy">
+          <div class="sn-gallery-caption">Equipped Culinary Zones</div>
+        </div>
+        <div class="sn-gallery-card" data-aos="fade-up">
+          <img src="https://images.pexels.com/photos/6903157/pexels-photo-6903157.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Minimalist master suite" loading="lazy">
+          <div class="sn-gallery-caption">Restful Master Suites</div>
+        </div>
+        <div class="sn-gallery-card" data-aos="fade-up" data-aos-delay="80">
+          <img src="https://images.pexels.com/photos/18285958/pexels-photo-18285958.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Evening hearth lounge" loading="lazy">
+          <div class="sn-gallery-caption">Private Evening Lounges</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: LOCATION SPOTLIGHT -->
+  <section class="sn-section sn-section-alt">
+    <div class="sn-container">
+      <div class="sn-section-header sn-gsap-reveal">
+        <span class="sn-eyebrow">Location Spotlight</span>
+        <h2 class="sn-h2">Featured Neighborhoods</h2>
+      </div>
+      <div class="sn-card-grid-2">
+        <article class="sn-card" data-aos="fade-up">
+          <div class="sn-card-media"><img src="https://images.pexels.com/photos/14936005/pexels-photo-14936005.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="London Mayfair and River Thames" loading="lazy"></div>
+          <div class="sn-card-body">
+            <span class="sn-badge sn-badge-gold align-self-start mb-2">14 Sample Residences</span>
+            <h3 class="sn-h3">London — Mayfair &amp; Canary Wharf</h3>
+            <p class="small text-secondary">Walkable Georgian crescents and riverfront business quarters within minutes of Underground links.</p>
+            <p class="small text-muted mb-3"><strong>Nearby:</strong> Hyde Park · Bond Street Galleries · Canary Wharf Pier</p>
+            <div class="sn-card-footer-actions">
+              <span class="small fw-semibold">From $185/night (Demo)</span>
+              <a href="apartments.html?city=London" class="sn-btn sn-btn-primary">Preview Availability</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="sn-card" data-aos="fade-up" data-aos-delay="80">
+          <div class="sn-card-media"><img src="https://images.pexels.com/photos/30554306/pexels-photo-30554306.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Dubai Marina Waterfront" loading="lazy"></div>
+          <div class="sn-card-body">
+            <span class="sn-badge sn-badge-gold align-self-start mb-2">11 Sample Residences</span>
+            <h3 class="sn-h3">Dubai — Marina &amp; Downtown</h3>
+            <p class="small text-secondary">Coastal promenades and architectural towers offering private terraces and year-round sunlight.</p>
+            <p class="small text-muted mb-3"><strong>Nearby:</strong> Marina Walk · Dubai Opera District · Jumeirah Beach</p>
+            <div class="sn-card-footer-actions">
+              <span class="small fw-semibold">From $430/night (Demo)</span>
+              <a href="apartments.html?city=Dubai" class="sn-btn sn-btn-primary">Preview Availability</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 8: BOOKING CTA -->
+  <section class="sn-section">
+    <div class="sn-container text-center sn-gsap-reveal">
+      <span class="sn-eyebrow">Reserve Your Residence</span>
+      <h2 class="sn-h2">Find Your Space. Make It Yours.</h2>
+      <p class="sn-lead mx-auto mb-4">Browse curated apartments or sign into the Guest Dashboard to manage your demo stays.</p>
+      <div class="d-flex flex-wrap justify-content-center gap-3">
+        <a href="apartments.html" class="sn-btn sn-btn-gold">Explore Apartments</a>
+        <a href="dashboard.html" class="sn-btn sn-btn-outline">Open Guest Dashboard</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 9: SHARED STAYNEST FOOTER -->
+  <footer class="sn-footer">
+    <div class="sn-container">
+      <div class="row g-4 pb-5 border-bottom" style="border-color:rgba(246,243,237,0.12)!important;">
+        <div class="col-lg-4">
+          <img src="assets/img/logo-dark.svg" alt="StayNest" height="42" class="mb-3">
+          <p class="small" style="color:#C7C3B8;max-width:34ch;">
+            Stay Longer. Live Better. Thoughtfully furnished serviced apartments crafted for modern urban stays, corporate relocations, and personal calm.
+          </p>
+          <div class="d-flex gap-3 mt-3">
+            <a href="contact.html" class="sn-footer-link" aria-label="Instagram"><i data-lucide="instagram" style="width:18px;height:18px;"></i></a>
+            <a href="contact.html" class="sn-footer-link" aria-label="LinkedIn"><i data-lucide="linkedin" style="width:18px;height:18px;"></i></a>
+            <a href="apartments.html" class="sn-footer-link" aria-label="Globe"><i data-lucide="globe" style="width:18px;height:18px;"></i></a>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <h5 class="sn-footer-title">Quick Links</h5>
+          <ul class="list-unstyled d-grid gap-2 small">
+            <li><a href="index.html" class="sn-footer-link">Home 1</a></li>
+            <li><a href="home-2.html" class="sn-footer-link">Home 2</a></li>
+            <li><a href="about.html" class="sn-footer-link">About</a></li>
+            <li><a href="services.html" class="sn-footer-link">Services</a></li>
+            <li><a href="pricing.html" class="sn-footer-link">Pricing</a></li>
+            <li><a href="contact.html" class="sn-footer-link">Contact</a></li>
+            <li><a href="login.html" class="sn-footer-link">Guest Portal</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <h5 class="sn-footer-title">Apartments</h5>
+          <ul class="list-unstyled d-grid gap-2 small">
+            <li><a href="apartments.html?type=Studio" class="sn-footer-link">Studio</a></li>
+            <li><a href="apartments.html?type=One+Bedroom" class="sn-footer-link">One Bedroom</a></li>
+            <li><a href="apartments.html?type=Two+Bedroom" class="sn-footer-link">Two Bedroom</a></li>
+            <li><a href="apartments.html?type=Executive" class="sn-footer-link">Executive</a></li>
+            <li><a href="apartments.html?type=Family" class="sn-footer-link">Family</a></li>
+            <li><a href="apartments.html?type=Penthouse" class="sn-footer-link">Penthouse</a></li>
+          </ul>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <h5 class="sn-footer-title">Services &amp; Newsletter</h5>
+          <p class="small mb-2" style="color:#C7C3B8;">Sample Contact: concierge@staynest.demo · +44 20 7946 0800</p>
+          <p class="small mb-3" style="color:#9D9F98;"><a href="services.html" class="sn-footer-link">Housekeeping · Airport Transfers · Concierge</a></p>
+          <form class="sn-newsletter-form d-flex flex-wrap gap-2 mt-2" novalidate>
+            <input type="email" class="sn-input flex-grow-1" placeholder="Email for demo updates" aria-label="Email address" style="min-width:180px;background:#262926;border-color:#3D423D;color:#F6F3ED;">
+            <button type="submit" class="sn-btn sn-btn-gold px-3">Join</button>
+            <div class="sn-newsletter-msg w-100 mt-1"></div>
+          </form>
+        </div>
+      </div>
+
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-4 small" style="color:#9D9F98;">
+        <span>© 2026 StayNest Serviced Residences (Frontend Demo Showcase).</span>
+        <span>Demo Mode — Illustrative rates &amp; bookings stored locally.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared Apartment Modal -->
+  <div class="modal fade" id="snApartmentModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <h4 class="modal-title sn-h3 mb-0" id="snAptModalTitle">Apartment</h4>
+            <div class="small text-muted" id="snAptModalLoc"></div>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div id="snModalDetailPane">
+            <div class="row g-2 mb-4" id="snAptModalGallery"></div>
+            <div class="row g-4">
+              <div class="col-lg-7">
+                <span class="sn-badge sn-badge-gold mb-2" id="snAptModalSpecs"></span>
+                <p id="snAptModalDesc" class="text-secondary"></p>
+                <h6 class="fw-semibold mt-3">Room &amp; Floor Details</h6>
+                <p class="small text-secondary" id="snAptModalFloor"></p>
+                <h6 class="fw-semibold mt-3">Included Amenities</h6>
+                <div class="d-flex flex-wrap gap-2 mb-3" id="snAptModalAmenities"></div>
+              </div>
+              <div class="col-lg-5">
+                <div class="p-3 rounded-3 border" style="border-color:var(--border-subtle)!important;background:var(--bg-surface-alt);">
+                  <span class="sn-eyebrow mb-1">Illustrative Demo Pricing</span>
+                  <p class="fw-semibold small mb-2" id="snAptModalRates"></p>
+                  <p class="small text-muted mb-2"><strong>Check-in / Out:</strong> <span id="snAptModalCheck"></span></p>
+                  <p class="small text-muted mb-3"><strong>House Rules:</strong> <span id="snAptModalRules"></span></p>
+                  <button type="button" id="snSwitchToBookingBtn" class="sn-btn sn-btn-primary w-100">Request Demo Booking</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="snModalBookingPane" class="d-none">
+            <button type="button" id="snBackToDetailsBtn" class="sn-btn sn-btn-outline py-1 px-3 mb-3">← Back to Details</button>
+            <div class="sn-demo-notice mb-3"><i data-lucide="info" style="width:16px;height:16px;"></i><span>Demo Booking Flow — illustrative request only.</span></div>
+            <form id="snModalBookingForm" class="row g-3" novalidate>
+              <div class="col-md-4"><label class="sn-label" for="snBookCheckIn">Check-in</label><input type="date" id="snBookCheckIn" class="sn-input" required></div>
+              <div class="col-md-4"><label class="sn-label" for="snBookCheckOut">Check-out</label><input type="date" id="snBookCheckOut" class="sn-input" required></div>
+              <div class="col-md-4"><label class="sn-label" for="snBookGuests">Guests</label><select id="snBookGuests" class="sn-select"></select></div>
+              <div class="col-md-6"><label class="sn-label" for="snBookGuestName">Full Name</label><input type="text" id="snBookGuestName" class="sn-input" required></div>
+              <div class="col-md-6"><label class="sn-label" for="snBookGuestEmail">Email</label><input type="email" id="snBookGuestEmail" class="sn-input" required></div>
+              <div class="col-12"><div id="snModalPriceSummary" class="p-3 rounded-3 border" style="background:var(--bg-surface-alt);"></div></div>
+              <div class="col-12" id="snModalBookingFeedback"></div>
+              <div class="col-12"><button type="submit" id="snModalBookingSubmit" class="sn-btn sn-btn-gold w-100">Submit Demo Booking Request</button></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/theme-rtl.js"></script>
+  <script src="assets/js/navbar.js"></script>
+  <script src="assets/js/animations.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
+

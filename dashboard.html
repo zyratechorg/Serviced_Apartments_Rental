@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guest Dashboard — StayNest Portal (Demo)</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link id="snBootstrapCss" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+<body id="snDashboardApp">
+  <div id="snDashBackdrop" class="sn-dash-backdrop"></div>
+
+  <div class="sn-dash-shell">
+    <!-- Left Sidebar (Moves to right automatically in RTL via logical properties) -->
+    <aside id="snDashSidebar" class="sn-dash-sidebar" aria-label="Guest Dashboard Sidebar">
+      <div class="sn-dash-brand">
+        <a href="index.html" aria-label="Return to StayNest Public Site">
+          <img src="assets/img/logo.svg" alt="StayNest" height="36" class="logo-for-light">
+          <img src="assets/img/logo-dark.svg" alt="StayNest" height="36" class="logo-for-dark">
+        </a>
+        <button id="snDashDrawerClose" type="button" class="btn btn-sm btn-outline-secondary d-lg-none" aria-label="Close sidebar">
+          <i data-lucide="x" style="width:18px;height:18px;"></i>
+        </button>
+      </div>
+
+      <ul class="sn-dash-nav">
+        <li><button type="button" class="sn-dash-nav-btn is-active" data-module="overview"><i data-lucide="layout-dashboard" style="width:18px;height:18px;"></i><span data-i18n="dash.overview">Overview</span></button></li>
+        <li><button type="button" class="sn-dash-nav-btn" data-module="reservations"><i data-lucide="calendar-check" style="width:18px;height:18px;"></i><span data-i18n="dash.reservations">My Reservations</span></button></li>
+        <li><button type="button" class="sn-dash-nav-btn" data-module="book"><i data-lucide="plus-circle" style="width:18px;height:18px;"></i><span data-i18n="dash.book">Book a Stay</span></button></li>
+        <li><button type="button" class="sn-dash-nav-btn" data-module="services"><i data-lucide="concierge-bell" style="width:18px;height:18px;"></i><span data-i18n="dash.services">Service Requests</span></button></li>
+        <li><button type="button" class="sn-dash-nav-btn" data-module="payments"><i data-lucide="receipt" style="width:18px;height:18px;"></i><span data-i18n="dash.payments">Payments</span></button></li>
+        <li><button type="button" class="sn-dash-nav-btn" data-module="profile"><i data-lucide="user-circle" style="width:18px;height:18px;"></i><span data-i18n="dash.profile">My Profile</span></button></li>
+        <li>
+          <button type="button" class="sn-dash-nav-btn" data-module="notifications">
+            <i data-lucide="bell" style="width:18px;height:18px;"></i>
+            <span data-i18n="dash.notifications">Notifications</span>
+            <span id="dashSidebarNotifBadge" class="sn-dash-badge">2</span>
+          </button>
+        </li>
+      </ul>
+
+      <div class="pt-3 border-top" style="border-color:var(--border-subtle)!important;">
+        <a href="index.html" class="sn-dash-nav-btn mb-1"><i data-lucide="arrow-up-left" class="rtl-flip" style="width:18px;height:18px;"></i><span>Public Website</span></a>
+        <button id="dashLogoutBtn" type="button" class="sn-dash-nav-btn text-danger"><i data-lucide="log-out" class="rtl-flip" style="width:18px;height:18px;"></i><span data-i18n="dash.logout">Logout</span></button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="sn-dash-main">
+      <!-- Top Navigation -->
+      <header class="sn-dash-topbar">
+        <div class="d-flex align-items-center gap-2">
+          <button id="snDashDrawerToggle" type="button" class="btn btn-sm btn-outline-secondary sn-dash-menu-toggle" aria-label="Open menu">
+            <i data-lucide="menu" style="width:18px;height:18px;"></i>
+          </button>
+          <span class="sn-badge sn-badge-gold">Guest Portal · Demo Mode</span>
+        </div>
+
+        <div class="d-flex align-items-center gap-2 gap-sm-3">
+          <button type="button" class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1" data-theme-toggle>
+            <i data-lucide="moon" style="width:15px;height:15px;"></i>
+            <span class="d-none d-md-inline" data-theme-label>Dark</span>
+          </button>
+          <button type="button" class="btn btn-sm btn-outline-secondary" data-dir-toggle>
+            <span data-dir-label>RTL</span>
+          </button>
+          <button type="button" class="btn btn-sm btn-outline-secondary position-relative" data-go-module="notifications" aria-label="Notifications">
+            <i data-lucide="bell" style="width:16px;height:16px;"></i>
+            <span id="dashNotifBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill" style="background:var(--sn-gold);color:#151715;font-size:0.65rem;">2</span>
+          </button>
+          <div class="d-flex align-items-center gap-2">
+            <img id="dashTopUserAvatar" src="https://images.pexels.com/photos/37148308/pexels-photo-37148308.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Guest avatar" class="sn-avatar-sm">
+            <span id="dashTopUserName" class="small fw-semibold d-none d-sm-inline">Daniel Mercer</span>
+          </div>
+          <button id="dashTopLogoutBtn" type="button" class="btn btn-sm btn-outline-danger d-none d-md-inline-flex">Logout</button>
+        </div>
+      </header>
+
+      <!-- Workspace Content -->
+      <main class="sn-dash-content">
+        <div class="sn-demo-notice w-100 mb-4">
+          <i data-lucide="info" style="width:16px;height:16px;flex-shrink:0;"></i>
+          <span>Interactive Frontend Demo Portal: All reservations, service requests, and payment records are illustrative demo records persisted locally in your browser.</span>
+        </div>
+
+        <!-- MODULE 1: OVERVIEW -->
+        <section id="mod-overview" class="sn-dash-module is-active">
+          <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+            <div>
+              <h1 id="ovWelcomeTitle" class="sn-h2 mb-1">Welcome back, Daniel</h1>
+              <p id="ovGuestSummary" class="small text-secondary mb-0"></p>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" class="sn-btn sn-btn-primary py-2 px-3" data-go-module="book">Book a Stay</button>
+              <button type="button" class="sn-btn sn-btn-outline py-2 px-3" data-go-module="services">Request a Service</button>
+            </div>
+          </div>
+
+          <div class="sn-kpi-grid">
+            <div class="sn-kpi-card"><span class="small text-muted">Total Demo Bookings</span><strong id="kpiTotalBookings" class="fs-2" style="font-family:var(--font-serif);">0</strong></div>
+            <div class="sn-kpi-card"><span class="small text-muted">Active / Upcoming Stays</span><strong id="kpiActiveStays" class="fs-2" style="font-family:var(--font-serif);">0</strong></div>
+            <div class="sn-kpi-card"><span class="small text-muted">Pending Demo Balance</span><strong id="kpiPendingPayments" class="fs-2" style="font-family:var(--font-serif);color:var(--sn-gold);">$0</strong></div>
+            <div class="sn-kpi-card"><span class="small text-muted">Service Requests</span><strong id="kpiServiceRequests" class="fs-2" style="font-family:var(--font-serif);">0</strong></div>
+          </div>
+
+          <div class="row g-4 mb-4">
+            <div class="col-lg-6">
+              <div class="sn-dash-panel h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3"><h4 class="sn-h3 mb-0">Current Stay</h4><button type="button" class="btn btn-sm btn-link p-0" data-go-module="reservations">View All</button></div>
+                <div id="ovCurrentStay"></div>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="sn-dash-panel h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3"><h4 class="sn-h3 mb-0">Upcoming Booking</h4><button type="button" class="btn btn-sm btn-link p-0" data-go-module="reservations">Manage</button></div>
+                <div id="ovUpcomingStay"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-lg-7">
+              <div class="sn-dash-panel h-100">
+                <h4 class="sn-h3 mb-3">Recent Activity</h4>
+                <div id="ovRecentActivity"></div>
+              </div>
+            </div>
+            <div class="col-lg-5">
+              <div class="sn-dash-panel h-100">
+                <h4 class="sn-h3 mb-3">Quick Actions</h4>
+                <div class="d-grid gap-2">
+                  <button type="button" class="sn-btn sn-btn-primary w-100 justify-content-between" data-go-module="book"><span>Book a Stay</span><i data-lucide="arrow-right" class="rtl-flip" style="width:16px;height:16px;"></i></button>
+                  <button type="button" class="sn-btn sn-btn-outline w-100 justify-content-between" data-go-module="reservations"><span>View Reservations</span><i data-lucide="arrow-right" class="rtl-flip" style="width:16px;height:16px;"></i></button>
+                  <button type="button" class="sn-btn sn-btn-outline w-100 justify-content-between" data-go-module="services"><span>Request a Service</span><i data-lucide="arrow-right" class="rtl-flip" style="width:16px;height:16px;"></i></button>
+                  <button type="button" class="sn-btn sn-btn-outline w-100 justify-content-between" data-go-module="payments"><span>View Payments &amp; Invoices</span><i data-lucide="arrow-right" class="rtl-flip" style="width:16px;height:16px;"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- MODULE 2: MY RESERVATIONS -->
+        <section id="mod-reservations" class="sn-dash-module">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+            <div><h2 class="sn-h2 mb-0">My Reservations</h2><p class="small text-muted mb-0">Manage demo booking requests, view details, or download receipts.</p></div>
+            <button type="button" class="sn-btn sn-btn-primary py-2 px-3" data-go-module="book">+ New Demo Booking</button>
+          </div>
+
+          <div class="sn-table-wrap mb-4 d-none d-md-block">
+            <table class="sn-table">
+              <thead><tr><th>Booking ID</th><th>Apartment</th><th>Location</th><th>Check-in</th><th>Check-out</th><th>Guests</th><th>Amount (Demo)</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="resTableBody"></tbody>
+            </table>
+          </div>
+          <div id="resCardsWrap" class="sn-card-grid d-md-none"></div>
+        </section>
+
+        <!-- MODULE 3: BOOK A STAY -->
+        <section id="mod-book" class="sn-dash-module">
+          <h2 class="sn-h2 mb-1">Book a Stay (Demo Request)</h2>
+          <p class="small text-muted mb-4">Configure dates, apartment type, and guest count to generate a demo booking reference. No live availability or payment is claimed.</p>
+
+          <div class="row g-4">
+            <div class="col-lg-7">
+              <div class="sn-dash-panel">
+                <form id="dashBookForm" class="row g-3" novalidate>
+                  <div class="col-md-6">
+                    <label class="sn-label" for="dashBookDest">Select Destination</label>
+                    <select id="dashBookDest" class="sn-select"><option value="">All Sample Cities</option><option value="London">London</option><option value="Dubai">Dubai</option><option value="New York">New York</option><option value="Paris">Paris</option></select>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="sn-label" for="dashBookType">Apartment Type</label>
+                    <select id="dashBookType" class="sn-select"><option value="">All Categories</option><option value="Studio">Studio</option><option value="One Bedroom">One Bedroom</option><option value="Two Bedroom">Two Bedroom</option><option value="Executive">Executive</option><option value="Family">Family</option><option value="Penthouse">Penthouse</option></select>
+                  </div>
+                  <div class="col-12">
+                    <label class="sn-label" for="dashBookApt">Select Apartment</label>
+                    <select id="dashBookApt" class="sn-select"></select>
+                  </div>
+                  <div class="col-md-4"><label class="sn-label" for="dashBookIn">Check-in Date</label><input type="date" id="dashBookIn" class="sn-input" required></div>
+                  <div class="col-md-4"><label class="sn-label" for="dashBookOut">Check-out Date</label><input type="date" id="dashBookOut" class="sn-input" required></div>
+                  <div class="col-md-4"><label class="sn-label" for="dashBookGuests">Number of Guests</label><input type="number" id="dashBookGuests" class="sn-input" min="1" max="6" value="2" required></div>
+                  <div class="col-12"><label class="sn-label" for="dashBookNotes">Additional Requirements</label><textarea id="dashBookNotes" rows="3" class="sn-textarea" placeholder="Early arrival enquiry, ergonomic chair, crib request..."></textarea></div>
+                  <div class="col-12" id="dashBookFeedback"></div>
+                  <div class="col-12"><button type="submit" class="sn-btn sn-btn-gold w-100">Request Booking</button></div>
+                </form>
+              </div>
+            </div>
+
+            <div class="col-lg-5">
+              <div class="sn-dash-panel">
+                <div class="sn-card-media rounded-3 mb-3"><img id="dashBookPreviewImg" src="https://images.pexels.com/photos/4740494/pexels-photo-4740494.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Selected residence"></div>
+                <h4 id="dashBookPreviewTitle" class="sn-h3 mb-1">Apartment</h4>
+                <p id="dashBookPreviewLoc" class="small text-muted mb-2"></p>
+                <div id="dashBookPreviewAmenities" class="d-flex flex-wrap gap-1 mb-3"></div>
+                <div class="d-flex justify-content-between small mb-2"><span>Nightly Rate (Demo):</span><strong id="dashBookNightly">$0</strong></div>
+                <div class="d-flex justify-content-between small mb-3"><span>Stay Duration:</span><strong id="dashBookDuration">0 Nights</strong></div>
+                <div id="dashBookBreakdown" class="p-3 rounded-3 border mb-2" style="background:var(--bg-surface-alt);border-color:var(--border-subtle)!important;"></div>
+                <div class="d-flex justify-content-between small text-muted"><span>Estimated Total:</span><strong id="dashBookTotal">$0</strong></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- MODULE 4: SERVICE REQUESTS -->
+        <section id="mod-services" class="sn-dash-module">
+          <h2 class="sn-h2 mb-1">Service Requests</h2>
+          <p class="small text-muted mb-4">Submit and track demo housekeeping, laundry, airport transfer, or maintenance requests.</p>
+
+          <div class="row g-4">
+            <div class="col-lg-4">
+              <div class="sn-dash-panel">
+                <h4 class="sn-h3 mb-3">New Service Request</h4>
+                <form id="dashServiceForm" class="d-grid gap-3" novalidate>
+                  <div><label class="sn-label" for="dashSrvReservation">Select Reservation</label><select id="dashSrvReservation" class="sn-select"></select></div>
+                  <div>
+                    <label class="sn-label" for="dashSrvType">Service Type</label>
+                    <select id="dashSrvType" class="sn-select">
+                      <option>Housekeeping</option><option>Laundry</option><option>Airport Transfer</option><option>Maintenance</option><option>Grocery Assistance</option><option>Additional Amenities</option><option>Concierge Support</option>
+                    </select>
+                  </div>
+                  <div class="row g-2">
+                    <div class="col-6"><label class="sn-label" for="dashSrvDate">Preferred Date</label><input type="date" id="dashSrvDate" class="sn-input" required></div>
+                    <div class="col-6"><label class="sn-label" for="dashSrvTime">Preferred Time</label><input type="time" id="dashSrvTime" class="sn-input" value="11:00" required></div>
+                  </div>
+                  <div><label class="sn-label" for="dashSrvNotes">Additional Notes</label><textarea id="dashSrvNotes" rows="2" class="sn-textarea" placeholder="Optional details..."></textarea></div>
+                  <div id="dashSrvFeedback"></div>
+                  <button type="submit" class="sn-btn sn-btn-primary w-100">Submit Service Request</button>
+                </form>
+              </div>
+            </div>
+            <div class="col-lg-8">
+              <div class="sn-table-wrap">
+                <table class="sn-table">
+                  <thead><tr><th>Request ID</th><th>Service Name</th><th>Preferred Time</th><th>Reservation</th><th>Status</th><th>Actions</th></tr></thead>
+                  <tbody id="srvTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- MODULE 5: PAYMENTS -->
+        <section id="mod-payments" class="sn-dash-module">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div><h2 class="sn-h2 mb-0">Payments (Demo Records)</h2><p class="small text-muted mb-0">No real card data is collected or stored. Prepared for future payment gateway integration.</p></div>
+          </div>
+
+          <div class="sn-kpi-grid">
+            <div class="sn-kpi-card"><span class="small text-muted">Total Booking Amount (Demo)</span><strong id="payTotalBooking" class="fs-3" style="font-family:var(--font-serif);">$0</strong></div>
+            <div class="sn-kpi-card"><span class="small text-muted">Amount Paid (Demo)</span><strong id="payAmountPaid" class="fs-3" style="font-family:var(--font-serif);">$0</strong></div>
+            <div class="sn-kpi-card"><span class="small text-muted">Pending Amount (Demo)</span><strong id="payPendingAmount" class="fs-3" style="font-family:var(--font-serif);color:var(--sn-gold);">$0</strong></div>
+            <div class="sn-kpi-card"><span class="small text-muted">Security Deposit Hold (Demo)</span><strong id="paySecurityDeposit" class="fs-3" style="font-family:var(--font-serif);">$0</strong></div>
+          </div>
+
+          <div class="sn-table-wrap">
+            <table class="sn-table">
+              <thead><tr><th>Transaction ID</th><th>Booking ID</th><th>Payment Date</th><th>Method (Demo)</th><th>Amount</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="payTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- MODULE 6: MY PROFILE -->
+        <section id="mod-profile" class="sn-dash-module">
+          <h2 class="sn-h2 mb-4">My Profile (Demo Account)</h2>
+          <div class="sn-dash-panel" style="max-width:760px;">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 pb-4 mb-4 border-bottom" style="border-color:var(--border-subtle)!important;">
+              <div class="d-flex align-items-center gap-3">
+                <img id="dashProfileAvatar" src="https://images.pexels.com/photos/37148308/pexels-photo-37148308.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Guest photo" class="sn-avatar-lg">
+                <div>
+                  <h4 id="dashProfileNameDisplay" class="sn-h3 mb-0">Daniel Mercer</h4>
+                  <span id="dashProfileEmailDisplay" class="small text-muted">guest@staynest.demo</span>
+                </div>
+              </div>
+              <button type="button" id="profEditBtn" class="sn-btn sn-btn-outline py-2 px-3">Edit Profile</button>
+            </div>
+
+            <form id="dashProfileForm" class="row g-3">
+              <div class="col-md-6"><label class="sn-label" for="profName">Full Name</label><input type="text" id="profName" class="sn-input" disabled></div>
+              <div class="col-md-6"><label class="sn-label" for="profEmail">Email (Read-Only Demo ID)</label><input type="email" id="profEmail" class="sn-input" disabled readonly></div>
+              <div class="col-md-6"><label class="sn-label" for="profPhone">Phone Number</label><input type="tel" id="profPhone" class="sn-input" disabled></div>
+              <div class="col-md-6"><label class="sn-label" for="profCountry">Country</label><input type="text" id="profCountry" class="sn-input" disabled></div>
+              <div class="col-12"><label class="sn-label" for="profAddress">Address</label><input type="text" id="profAddress" class="sn-input" disabled></div>
+              <div class="col-12" id="profFeedback"></div>
+              <div id="profSaveWrap" class="col-12 d-none d-flex gap-2">
+                <button type="submit" class="sn-btn sn-btn-primary">Save Changes</button>
+                <button type="button" id="profCancelBtn" class="sn-btn sn-btn-outline">Cancel</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- MODULE 7: NOTIFICATIONS -->
+        <section id="mod-notifications" class="sn-dash-module">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+            <div><h2 class="sn-h2 mb-0">Notifications</h2><p class="small text-muted mb-0">Booking updates, check-in information, service status &amp; payment alerts (demo).</p></div>
+            <button id="dashClearNotifs" type="button" class="sn-btn sn-btn-outline py-2 px-3">Clear Demo Notifications</button>
+          </div>
+          <div class="sn-dash-panel" id="notifListWrap"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Dashboard Info / Receipt / Modify Modal -->
+  <div class="modal fade" id="snDashInfoModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title sn-h3 mb-0" id="snDashModalTitle">Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4" id="snDashModalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/theme-rtl.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+</body>
+</html>
+

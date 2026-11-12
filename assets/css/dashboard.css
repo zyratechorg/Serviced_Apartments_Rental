@@ -1,0 +1,282 @@
+/* ==========================================================================
+   StayNest Guest Dashboard Styles
+   Separate Portal (No public navbar or footer)
+   Supports: Light/Dark Theme, LTR/RTL Sidebar Flip, Mobile Drawer
+   ========================================================================== */
+
+.sn-dash-shell {
+  display: flex;
+  min-height: 100svh;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+}
+
+/* Sidebar */
+.sn-dash-sidebar {
+  width: 272px;
+  flex-shrink: 0;
+  background-color: var(--bg-surface);
+  border-inline-end: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1.15rem;
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  z-index: 1040;
+  transition: transform 0.35s var(--ease-luxury);
+}
+
+.sn-dash-brand {
+  padding-inline: 0.5rem;
+  padding-bottom: 1.35rem;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sn-dash-brand .logo-for-dark {
+  display: none;
+}
+
+[data-theme="dark"] .sn-dash-brand .logo-for-light {
+  display: none;
+}
+
+[data-theme="dark"] .sn-dash-brand .logo-for-dark {
+  display: block;
+}
+
+.sn-dash-nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1 1 auto;
+}
+
+.sn-dash-nav-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.82rem 1rem;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-align: start;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.sn-dash-nav-btn:hover {
+  background-color: var(--bg-surface-alt);
+  color: var(--text-primary);
+}
+
+.sn-dash-nav-btn.is-active {
+  background-color: rgba(185, 154, 103, 0.16);
+  color: var(--sn-gold);
+  font-weight: 600;
+}
+
+.sn-dash-badge {
+  margin-inline-start: auto;
+  font-size: 0.72rem;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  background-color: var(--sn-gold);
+  color: #151715;
+  font-weight: 700;
+}
+
+/* Main Workspace */
+.sn-dash-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sn-dash-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 0.9rem clamp(1.1rem, 3vw, 2.25rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.sn-dash-content {
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  flex: 1 1 auto;
+}
+
+/* KPI Stat Cards (Equal Height) */
+.sn-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+@media (max-width: 1199px) {
+  .sn-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575px) {
+  .sn-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sn-kpi-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  box-shadow: var(--shadow-soft);
+}
+
+.sn-dash-panel {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-soft);
+}
+
+/* Dashboard Mobile Drawer (<=1024px) */
+.sn-dash-menu-toggle {
+  display: none;
+}
+
+.sn-dash-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 17, 15, 0.55);
+  z-index: 1035;
+}
+
+.sn-dash-backdrop.is-open {
+  display: block;
+}
+
+@media (max-width: 1024px) {
+  .sn-dash-menu-toggle {
+    display: inline-flex;
+  }
+
+  .sn-dash-sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    inset-inline-start: 0;
+    transform: translateX(-105%);
+    box-shadow: var(--shadow-hover);
+  }
+
+  html[dir="rtl"] .sn-dash-sidebar {
+    transform: translateX(105%);
+  }
+
+  .sn-dash-sidebar.is-open {
+    transform: translateX(0) !important;
+  }
+}
+
+/* Status Pills */
+.sn-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.sn-status-confirmed,
+.sn-status-completed,
+.sn-status-paid {
+  background-color: rgba(81, 91, 77, 0.16);
+  color: #515B4D;
+}
+
+[data-theme="dark"] .sn-status-confirmed,
+[data-theme="dark"] .sn-status-completed,
+[data-theme="dark"] .sn-status-paid {
+  background-color: rgba(130, 165, 118, 0.2);
+  color: #A7CE99;
+}
+
+.sn-status-pending,
+.sn-status-submitted,
+.sn-status-progress {
+  background-color: rgba(185, 154, 103, 0.18);
+  color: #9A7B47;
+}
+
+[data-theme="dark"] .sn-status-pending,
+[data-theme="dark"] .sn-status-submitted,
+[data-theme="dark"] .sn-status-progress {
+  color: #D7BA87;
+}
+
+.sn-status-checkedin {
+  background-color: rgba(32, 35, 33, 0.12);
+  color: var(--text-primary);
+}
+
+.sn-status-cancelled {
+  background-color: rgba(180, 68, 68, 0.14);
+  color: #B44444;
+}
+
+[data-theme="dark"] .sn-status-cancelled {
+  color: #E07D7D;
+}
+
+.sn-avatar-sm {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--sn-gold);
+}
+
+.sn-avatar-lg {
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--sn-gold);
+}
+
+.sn-dash-module {
+  display: none;
+}
+
+.sn-dash-module.is-active {
+  display: block;
+}
+
