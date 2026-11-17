@@ -163,6 +163,41 @@
         }
       });
     }
+
+    if (document.querySelector('.sn-signature-swiper')) {
+      new window.Swiper('.sn-signature-swiper', {
+        slidesPerView: 1.15,
+        spaceBetween: 18,
+        speed: 550,
+        grabCursor: true,
+        navigation: {
+          nextEl: '.sn-signature-next',
+          prevEl: '.sn-signature-prev'
+        },
+        pagination: {
+          el: '.sn-signature-pagination',
+          clickable: true
+        },
+        breakpoints: {
+          480: {
+            slidesPerView: 1.35,
+            spaceBetween: 20
+          },
+          768: {
+            slidesPerView: 2.15,
+            spaceBetween: 22
+          },
+          1024: {
+            slidesPerView: 3.1,
+            spaceBetween: 24
+          },
+          1366: {
+            slidesPerView: 4,
+            spaceBetween: 24
+          }
+        }
+      });
+    }
   }
 
   function initBackToTop() {

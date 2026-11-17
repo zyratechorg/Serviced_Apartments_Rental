@@ -84,13 +84,13 @@
       currentStay
         ? `<div class="d-flex justify-content-between align-items-start gap-2 mb-2">
             <div>
-              <h5 class="mb-1">${currentStay.apartmentName}</h5>
+              <h5 class="mb-1 fw-bold text-reset">${currentStay.apartmentName}</h5>
               <div class="small text-muted">${currentStay.location}</div>
             </div>
             <span class="sn-status ${statusBadgeClass(currentStay.status)}">${currentStay.status}</span>
           </div>
-          <div class="small mb-2">${currentStay.checkIn} → ${currentStay.checkOut} · ${currentStay.guests} Guest(s)</div>
-          <div class="small text-muted">Ref: ${currentStay.id} · ${DATA.formatCurrency(currentStay.amount)}</div>`
+          <div class="small mb-2 text-reset">${currentStay.checkIn} → ${currentStay.checkOut} · ${currentStay.guests} Guest(s)</div>
+          <div class="small text-muted">Ref: <span class="fw-semibold" style="color:var(--sn-gold);">${currentStay.id}</span> · ${DATA.formatCurrency(currentStay.amount)}</div>`
         : '<p class="text-muted small mb-0">No active demo stay currently checked in.</p>'
     );
 
@@ -98,13 +98,13 @@
       upcomingStay
         ? `<div class="d-flex justify-content-between align-items-start gap-2 mb-2">
             <div>
-              <h5 class="mb-1">${upcomingStay.apartmentName}</h5>
+              <h5 class="mb-1 fw-bold text-reset">${upcomingStay.apartmentName}</h5>
               <div class="small text-muted">${upcomingStay.location}</div>
             </div>
             <span class="sn-status ${statusBadgeClass(upcomingStay.status)}">${upcomingStay.status}</span>
           </div>
-          <div class="small mb-2">${upcomingStay.checkIn} → ${upcomingStay.checkOut} · ${upcomingStay.guests} Guest(s)</div>
-          <div class="small text-muted">Ref: ${upcomingStay.id} · ${DATA.formatCurrency(upcomingStay.amount)}</div>`
+          <div class="small mb-2 text-reset">${upcomingStay.checkIn} → ${upcomingStay.checkOut} · ${upcomingStay.guests} Guest(s)</div>
+          <div class="small text-muted">Ref: <span class="fw-semibold" style="color:var(--sn-gold);">${upcomingStay.id}</span> · ${DATA.formatCurrency(upcomingStay.amount)}</div>`
         : '<p class="text-muted small mb-0">No upcoming demo reservations.</p>'
     );
 
@@ -113,12 +113,12 @@
         .slice(0, 3)
         .map(
           (n) => `
-        <div class="d-flex justify-content-between align-items-start gap-2 py-2 border-bottom">
+        <div class="d-flex justify-content-between align-items-start gap-2 py-2 border-bottom" style="border-color:var(--border-subtle)!important;">
           <div>
-            <div class="fw-semibold small">${n.title}</div>
-            <div class="text-muted small">${n.message}</div>
+            <div class="fw-semibold small text-reset">${n.title}</div>
+            <div class="small text-secondary">${n.message}</div>
           </div>
-          <span class="small text-muted text-nowrap">${n.date}</span>
+          <span class="small text-muted text-nowrap ms-2">${n.date}</span>
         </div>`
         )
         .join('')
@@ -437,21 +437,23 @@
       notifs
         .map(
           (n) => `
-      <div class="d-flex justify-content-between align-items-start gap-3 p-3 border rounded mb-2 ${n.read ? 'opacity-75' : ''}" style="border-color:var(--border-subtle) !important;">
-        <div>
-          <div class="d-flex align-items-center gap-2 mb-1">
-            <span class="sn-badge ${n.read ? '' : 'sn-badge-gold'}">${n.category}</span>
-            <span class="small text-muted">${n.date}</span>
-            ${!n.read ? '<span class="small fw-semibold" style="color:var(--sn-gold);">• Unread</span>' : ''}
+      <div class="sn-notif-item ${n.read ? 'is-read' : ''}">
+        <div class="sn-notif-content">
+          <div class="d-flex align-items-center gap-2 mb-1 flex-wrap">
+            <span class="sn-badge ${n.read ? '' : 'sn-badge-gold'} text-nowrap">${n.category}</span>
+            <span class="small text-muted text-nowrap">${n.date}</span>
+            ${!n.read ? '<span class="small fw-semibold text-nowrap" style="color:var(--sn-gold);">• Unread</span>' : ''}
           </div>
-          <h6 class="mb-1">${n.title}</h6>
+          <h6 class="mb-1 fw-bold text-reset">${n.title}</h6>
           <p class="small text-secondary mb-0">${n.message}</p>
         </div>
-        ${
-          !n.read
-            ? `<button class="btn btn-sm btn-outline-secondary sn-notif-read" data-id="${n.id}">Mark Read</button>`
-            : '<span class="small text-muted">Read</span>'
-        }
+        <div class="sn-notif-action">
+          ${
+            !n.read
+              ? `<button type="button" class="sn-notif-btn sn-notif-read" data-id="${n.id}">Mark Read</button>`
+              : '<span class="sn-notif-read-badge">Read</span>'
+          }
+        </div>
       </div>`
         )
         .join('')

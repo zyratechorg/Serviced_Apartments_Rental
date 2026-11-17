@@ -13,37 +13,39 @@
   <link rel="stylesheet" href="assets/css/pages.css">
 </head>
 <body>
+  <!-- Top Right Utility Controls (Theme & RTL) -->
+  <div class="sn-auth-top-actions">
+    <button type="button" class="btn btn-sm" data-theme-toggle aria-label="Toggle light or dark theme">
+      <i data-lucide="moon" style="width:15px;height:15px;"></i>
+    </button>
+    <button type="button" class="btn btn-sm" data-dir-toggle aria-label="Toggle LTR or RTL direction">
+      <span data-dir-label>RTL</span>
+    </button>
+  </div>
+
   <main class="sn-auth-shell">
-    <section class="sn-auth-media">
-      <img src="https://images.pexels.com/photos/18285958/pexels-photo-18285958.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="StayNest warm residential apartment lounge" class="sn-auth-bg">
-      <div>
-        <a href="index.html" aria-label="Return to StayNest Home">
-          <img src="assets/img/logo-dark.svg" alt="StayNest" height="44">
+    <div class="w-100" style="max-width:480px;">
+      <!-- Brand Logo Centered -->
+      <div class="sn-auth-brand text-center mb-4">
+        <a href="index.html" aria-label="Return to StayNest Home" class="d-inline-block">
+          <img src="assets/img/logo-dark.svg" alt="StayNest Serviced Residences" height="42" class="logo-for-light mx-auto">
+          <img src="assets/img/logo-light.svg" alt="StayNest Serviced Residences" height="42" class="logo-for-dark mx-auto">
         </a>
       </div>
-      <div>
-        <span class="sn-eyebrow">Guest Portal Access</span>
-        <h2 class="sn-h1 text-white">Stay Longer.<br>Live Better.</h2>
-        <p class="small text-light opacity-90 mb-0" style="max-width:44ch;">Review upcoming stays, request in-residence services, and download sample invoices inside the StayNest Guest Dashboard.</p>
-      </div>
-    </section>
 
-    <section class="sn-auth-panel">
+      <!-- Auth Card -->
       <div class="sn-auth-card">
-        <div class="d-flex justify-content-between align-items-center mb-3">
-          <span class="sn-badge sn-badge-gold">Demo Authentication</span>
-          <div class="d-flex gap-2">
-            <button type="button" class="btn btn-sm btn-outline-secondary" data-theme-toggle><i data-lucide="moon" style="width:14px;height:14px;"></i></button>
-            <button type="button" class="btn btn-sm btn-outline-secondary" data-dir-toggle><span data-dir-label>RTL</span></button>
-          </div>
+        <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+          <span class="sn-badge sn-badge-gold sn-auth-tagline">DEMO AUTHENTICATION</span>
+          <span class="small text-muted text-nowrap">StayNest Portal</span>
         </div>
 
-        <h1 class="sn-h2 mb-1">Welcome Back to StayNest.</h1>
-        <p class="small text-secondary mb-4">Manage your reservations and make every stay effortless.</p>
+        <h1 class="sn-h2">Welcome Back to StayNest.</h1>
+        <p class="small text-secondary mb-3">Manage your reservations and make every stay effortless.</p>
 
         <div class="sn-demo-notice w-100 mb-3">
           <i data-lucide="shield-alert" style="width:16px;height:16px;flex-shrink:0;"></i>
-          <span>Frontend-only demo sign-in (not production security). <button type="button" id="snFillDemoCreds" class="btn btn-link btn-sm p-0 fw-semibold">Fill Demo Guest</button></span>
+          <span>Frontend demo sign-in. <button type="button" id="snFillDemoCreds" class="btn btn-link btn-sm p-0 fw-semibold" style="color:var(--sn-gold);text-decoration:underline;">Fill Demo Guest</button></span>
         </div>
 
         <form id="snLoginForm" class="d-grid gap-3" novalidate>
@@ -61,18 +63,38 @@
             </div>
           </div>
           <div class="d-flex justify-content-between align-items-center small">
-            <label class="d-flex align-items-center gap-2"><input type="checkbox" id="loginRemember" checked> Remember Me (Demo)</label>
-            <a href="#forgot" id="snForgotPwLink" style="color:var(--sn-gold);">Forgot Password?</a>
+            <label class="d-flex align-items-center gap-2 text-secondary"><input type="checkbox" id="loginRemember" checked> Remember Me (Demo)</label>
+            <a href="#forgot" id="snForgotPwLink" style="color:var(--sn-gold);font-weight:500;">Forgot Password?</a>
           </div>
           <div id="snLoginFeedback"></div>
           <button type="submit" id="snLoginBtn" class="sn-btn sn-btn-primary w-100">Login to Guest Dashboard</button>
         </form>
 
-        <p class="small text-center text-secondary mt-4 mb-0">
+        <!-- Social Media Sign-In -->
+        <div class="sn-auth-divider">
+          <span>or continue with</span>
+        </div>
+
+        <div class="sn-social-grid">
+          <button type="button" class="sn-social-btn" aria-label="Sign in with Google">
+            <svg width="17" height="17" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.8-2.4 3.66v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.15z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.24v3.15C3.26 21.36 7.35 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.27a7.17 7.17 0 0 1 0-4.54V6.58H1.24a11.96 11.96 0 0 0 0 10.84l4.04-3.15z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.35 0 3.26 2.64 1.24 6.58l4.04 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/></svg>
+            <span>Google</span>
+          </button>
+          <button type="button" class="sn-social-btn" aria-label="Sign in with Apple">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.63-.77 1.06-1.84.94-2.91-.91.04-2.02.61-2.67 1.37-.58.67-1.09 1.76-.95 2.8.03.01.07.01.1.01.93 0 1.95-.5 2.58-1.27z"/></svg>
+            <span>Apple</span>
+          </button>
+          <button type="button" class="sn-social-btn" aria-label="Sign in with LinkedIn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="#0A66C2"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.45 1.45 0 0 0 1.45-1.45 1.45 1.45 0 0 0-1.45-1.45 1.45 1.45 0 0 0-1.45 1.45 1.45 1.45 0 0 0 1.45 1.45m1.37 9.74v-8.37H5.09v8.37h2.74z"/></svg>
+            <span>LinkedIn</span>
+          </button>
+        </div>
+
+        <p class="small text-center text-secondary mb-0">
           New to StayNest? <a href="register.html" class="fw-semibold" style="color:var(--sn-gold);">Create Guest Account</a>
         </p>
       </div>
-    </section>
+    </div>
   </main>
 
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
@@ -83,4 +105,3 @@
   <script>if (window.lucide) window.lucide.createIcons();</script>
 </body>
 </html>
-

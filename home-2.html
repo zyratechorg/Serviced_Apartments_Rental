@@ -97,7 +97,7 @@
         <button type="button" class="sn-drawer-toggle-btn" data-dir-toggle><i data-lucide="arrow-left-right" style="width:16px;height:16px;"></i><span data-dir-label>RTL</span> Direction</button>
       </div>
       <a href="apartments.html" class="sn-btn sn-btn-gold w-100" data-i18n="nav.book">Book a Stay</a>
-      <div class="d-grid gap-2" style="grid-template-columns:1fr 1fr;">
+      <div class="sn-drawer-auth-grid">
         <a href="login.html" class="sn-btn sn-btn-outline w-100">Guest Login</a>
         <a href="dashboard.html" class="sn-btn sn-btn-primary w-100">Guest Dashboard</a>
       </div>
@@ -208,61 +208,76 @@
           <span class="sn-eyebrow">Signature Collection</span>
           <h2 class="sn-h2 mb-0">Horizontal Architectural Showcase</h2>
         </div>
-        <a href="apartments.html" class="sn-btn sn-btn-outline">View Full Catalog</a>
+        <div class="d-flex align-items-center gap-2">
+          <button type="button" class="sn-circle-icon-btn sn-signature-prev" aria-label="Previous apartment"><i data-lucide="chevron-left" style="width:18px;height:18px;"></i></button>
+          <button type="button" class="sn-circle-icon-btn sn-signature-next" aria-label="Next apartment"><i data-lucide="chevron-right" style="width:18px;height:18px;"></i></button>
+          <a href="apartments.html" class="sn-btn sn-btn-outline ms-2">View Full Catalog</a>
+        </div>
       </div>
 
-      <div class="sn-hscroll-track">
-        <article class="sn-card sn-hscroll-card">
-          <div class="sn-card-media"><img src="https://images.pexels.com/photos/4740494/pexels-photo-4740494.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Urban Studio apartment" loading="lazy"></div>
-          <div class="sn-card-body">
-            <span class="sn-badge sn-badge-gold align-self-start mb-2">London · Mayfair</span>
-            <h3 class="sn-h3 mb-1">Urban Studio</h3>
-            <p class="small text-secondary mb-3">Compact architectural living with bespoke oak millwork and study nook.</p>
-            <div class="sn-card-footer-actions">
-              <span class="fw-bold">$185 <small class="text-muted fw-normal">/ night (Demo)</small></span>
-              <button type="button" class="sn-btn sn-btn-outline py-2 px-3 sn-view-apt-btn" data-apt-id="apt-studio">Inspect</button>
-            </div>
+      <div class="swiper sn-signature-swiper">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide">
+            <article class="sn-card h-100">
+              <div class="sn-card-media"><img src="https://images.pexels.com/photos/4740494/pexels-photo-4740494.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Urban Studio apartment" loading="lazy"></div>
+              <div class="sn-card-body">
+                <span class="sn-badge sn-badge-gold align-self-start mb-2">London · Mayfair</span>
+                <h3 class="sn-h3 mb-1">Urban Studio</h3>
+                <p class="small text-secondary mb-3">Compact architectural living with bespoke oak millwork and study nook.</p>
+                <div class="sn-card-footer-actions">
+                  <span class="fw-bold">$185 <small class="text-muted fw-normal">/ night (Demo)</small></span>
+                  <button type="button" class="sn-btn sn-btn-outline py-2 px-3 sn-view-apt-btn" data-apt-id="apt-studio">Inspect</button>
+                </div>
+              </div>
+            </article>
           </div>
-        </article>
 
-        <article class="sn-card sn-hscroll-card">
-          <div class="sn-card-media"><img src="https://images.pexels.com/photos/7587828/pexels-photo-7587828.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Executive Suite apartment" loading="lazy"></div>
-          <div class="sn-card-body">
-            <span class="sn-badge sn-badge-gold align-self-start mb-2">London · Canary Wharf</span>
-            <h3 class="sn-h3 mb-1">Executive Suite</h3>
-            <p class="small text-secondary mb-3">Dedicated acoustic study room paired with calm king-suite proportions.</p>
-            <div class="sn-card-footer-actions">
-              <span class="fw-bold">$295 <small class="text-muted fw-normal">/ night (Demo)</small></span>
-              <button type="button" class="sn-btn sn-btn-outline py-2 px-3 sn-view-apt-btn" data-apt-id="apt-executive">Inspect</button>
-            </div>
+          <div class="swiper-slide">
+            <article class="sn-card h-100">
+              <div class="sn-card-media"><img src="https://images.pexels.com/photos/7587828/pexels-photo-7587828.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Executive Suite apartment" loading="lazy"></div>
+              <div class="sn-card-body">
+                <span class="sn-badge sn-badge-gold align-self-start mb-2">London · Canary Wharf</span>
+                <h3 class="sn-h3 mb-1">Executive Suite</h3>
+                <p class="small text-secondary mb-3">Dedicated acoustic study room paired with calm king-suite proportions.</p>
+                <div class="sn-card-footer-actions">
+                  <span class="fw-bold">$295 <small class="text-muted fw-normal">/ night (Demo)</small></span>
+                  <button type="button" class="sn-btn sn-btn-outline py-2 px-3 sn-view-apt-btn" data-apt-id="apt-executive">Inspect</button>
+                </div>
+              </div>
+            </article>
           </div>
-        </article>
 
-        <article class="sn-card sn-hscroll-card">
-          <div class="sn-card-media"><img src="https://images.pexels.com/photos/33058942/pexels-photo-33058942.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Family Residence apartment" loading="lazy"></div>
-          <div class="sn-card-body">
-            <span class="sn-badge sn-badge-gold align-self-start mb-2">Dubai · Marina</span>
-            <h3 class="sn-h3 mb-1">Family Residence</h3>
-            <p class="small text-secondary mb-3">Three-bedroom sanctuary with open culinary island and waterfront terrace.</p>
-            <div class="sn-card-footer-actions">
-              <span class="fw-bold">$430 <small class="text-muted fw-normal">/ night (Demo)</small></span>
-              <button type="button" class="sn-btn sn-btn-outline py-2 px-3 sn-view-apt-btn" data-apt-id="apt-family">Inspect</button>
-            </div>
+          <div class="swiper-slide">
+            <article class="sn-card h-100">
+              <div class="sn-card-media"><img src="https://images.pexels.com/photos/33058942/pexels-photo-33058942.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Family Residence apartment" loading="lazy"></div>
+              <div class="sn-card-body">
+                <span class="sn-badge sn-badge-gold align-self-start mb-2">Dubai · Marina</span>
+                <h3 class="sn-h3 mb-1">Family Residence</h3>
+                <p class="small text-secondary mb-3">Three-bedroom sanctuary with open culinary island and waterfront terrace.</p>
+                <div class="sn-card-footer-actions">
+                  <span class="fw-bold">$430 <small class="text-muted fw-normal">/ night (Demo)</small></span>
+                  <button type="button" class="sn-btn sn-btn-outline py-2 px-3 sn-view-apt-btn" data-apt-id="apt-family">Inspect</button>
+                </div>
+              </div>
+            </article>
           </div>
-        </article>
 
-        <article class="sn-card sn-hscroll-card">
-          <div class="sn-card-media"><img src="https://images.pexels.com/photos/20418771/pexels-photo-20418771.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Premium Penthouse" loading="lazy"></div>
-          <div class="sn-card-body">
-            <span class="sn-badge sn-badge-gold align-self-start mb-2">Dubai · Downtown</span>
-            <h3 class="sn-h3 mb-1">Premium Penthouse</h3>
-            <p class="small text-secondary mb-3">Top-floor panoramic living with wraparound terrace and private concierge.</p>
-            <div class="sn-card-footer-actions">
-              <span class="fw-bold">$680 <small class="text-muted fw-normal">/ night (Demo)</small></span>
-              <button type="button" class="sn-btn sn-btn-outline py-2 px-3 sn-view-apt-btn" data-apt-id="apt-penthouse">Inspect</button>
-            </div>
+          <div class="swiper-slide">
+            <article class="sn-card h-100">
+              <div class="sn-card-media"><img src="https://images.pexels.com/photos/20418771/pexels-photo-20418771.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Premium Penthouse" loading="lazy"></div>
+              <div class="sn-card-body">
+                <span class="sn-badge sn-badge-gold align-self-start mb-2">Dubai · Downtown</span>
+                <h3 class="sn-h3 mb-1">Premium Penthouse</h3>
+                <p class="small text-secondary mb-3">Top-floor panoramic living with wraparound terrace and private concierge.</p>
+                <div class="sn-card-footer-actions">
+                  <span class="fw-bold">$680 <small class="text-muted fw-normal">/ night (Demo)</small></span>
+                  <button type="button" class="sn-btn sn-btn-outline py-2 px-3 sn-view-apt-btn" data-apt-id="apt-penthouse">Inspect</button>
+                </div>
+              </div>
+            </article>
           </div>
-        </article>
+        </div>
+        <div class="sn-signature-pagination swiper-pagination mt-4 position-static"></div>
       </div>
     </div>
   </section>

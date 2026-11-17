@@ -349,20 +349,43 @@
   }
 }
 
-/* Horizontal Scrolling Showcase on Home 2 */
-.sn-hscroll-track {
-  display: flex;
-  gap: 1.75rem;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  padding-bottom: 1.25rem;
-  scrollbar-width: thin;
-  scrollbar-color: var(--sn-gold) var(--border-subtle);
+/* Signature Collection Swiper (Home 2) */
+.sn-signature-swiper {
+  width: 100%;
+  padding-bottom: 0.75rem;
+  overflow: hidden;
 }
 
-.sn-hscroll-card {
-  flex: 0 0 clamp(300px, 34vw, 440px);
-  scroll-snap-align: start;
+.sn-signature-swiper .swiper-slide {
+  height: auto;
+  display: flex;
+}
+
+.sn-signature-swiper .swiper-slide .sn-card {
+  width: 100%;
+}
+
+.sn-signature-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.sn-signature-pagination .swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  background-color: var(--text-muted);
+  opacity: 0.4;
+  margin: 0 !important;
+  transition: all 0.25s ease;
+}
+
+.sn-signature-pagination .swiper-pagination-bullet-active {
+  width: 24px;
+  border-radius: 4px;
+  background-color: var(--sn-gold);
+  opacity: 1;
 }
 
 /* Stay-Type 4 Distinct Visual Arrangements (Home 2) */
@@ -482,69 +505,160 @@
   font-weight: 700;
 }
 
-/* Auth Pages (Login / Register - Split Screen, NO Public Header/Footer) */
+/* Auth Pages (Login / Register - Centered Luxury Layout, NO Left Panel) */
 .sn-auth-shell {
   min-height: 100svh;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-}
-
-@media (max-width: 991px) {
-  .sn-auth-shell {
-    grid-template-columns: 1fr;
-  }
-}
-
-.sn-auth-media {
-  position: relative;
-  min-height: 320px;
-  background-color: #202321;
-  color: #F6F3ED;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: clamp(2rem, 4vw, 3.5rem);
-  overflow: hidden;
-}
-
-.sn-auth-media img.sn-auth-bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.52;
-}
-
-.sn-auth-media::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(20, 22, 20, 0.5) 0%, rgba(20, 22, 20, 0.85) 100%);
-  z-index: 0;
-}
-
-.sn-auth-media > * {
-  position: relative;
-  z-index: 1;
-}
-
-.sn-auth-panel {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: clamp(2rem, 5vw, 4rem);
+  padding: clamp(2.5rem, 6vw, 4.5rem) 1.25rem 2.5rem;
   background-color: var(--bg-page);
+  position: relative;
+}
+
+.sn-auth-top-actions {
+  position: fixed;
+  top: 1.25rem;
+  inset-inline-end: 1.5rem;
+  z-index: 1060;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sn-auth-top-actions .btn {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  border-radius: var(--radius-sm);
+  padding: 0.42rem 0.78rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-soft);
+}
+
+.sn-auth-top-actions .btn:hover {
+  border-color: var(--sn-gold);
+  color: var(--sn-gold);
 }
 
 .sn-auth-card {
   width: 100%;
-  max-width: 470px;
+  max-width: 500px;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  padding: clamp(1.75rem, 3.5vw, 2.5rem);
+  padding: clamp(1.75rem, 4vw, 2.6rem);
   box-shadow: var(--shadow-card);
+  position: relative;
+}
+
+.sn-auth-tagline,
+.sn-auth-card .sn-badge {
+  white-space: nowrap !important;
+  display: inline-block;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.sn-auth-card .sn-h2 {
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.35rem;
+  color: var(--text-primary);
+}
+
+.sn-auth-divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 1.35rem 0 1rem;
+}
+
+.sn-auth-divider::before,
+.sn-auth-divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.sn-auth-divider span {
+  padding: 0 0.85rem;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+}
+
+.sn-social-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 1.25rem;
+}
+
+.sn-social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.62rem 0.5rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface-alt);
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.sn-social-btn:hover {
+  border-color: var(--sn-gold);
+  background-color: var(--bg-surface);
+  transform: translateY(-1px);
+}
+
+[data-theme="dark"] .sn-social-btn {
+  background-color: #242824;
+  border-color: #3B413B;
+  color: #EDE8DF;
+}
+
+[data-theme="dark"] .sn-social-btn:hover {
+  border-color: var(--sn-gold);
+  background-color: #2D322D;
+}
+
+.input-group .btn-outline-secondary {
+  border-color: var(--border-strong);
+  color: var(--text-secondary);
+  background-color: var(--bg-surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 0.85rem;
+}
+
+.input-group .btn-outline-secondary:hover {
+  border-color: var(--sn-gold);
+  color: var(--sn-gold);
+  background-color: var(--bg-surface-alt);
+}
+
+[data-theme="dark"] .input-group .btn-outline-secondary {
+  border-color: #3B413B;
+  background-color: #242824;
+  color: #DDD8CE;
 }
 
 /* Gallery Equal Aspect Cards */

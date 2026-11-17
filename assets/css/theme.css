@@ -433,6 +433,56 @@ html[dir="rtl"] .rtl-flip {
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
+/* Webkit Date & Time Picker Indicator Visibility in Dark Theme */
+[data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator,
+[data-theme="dark"] input[type="time"]::-webkit-calendar-picker-indicator,
+[data-theme="dark"] .sn-input[type="date"]::-webkit-calendar-picker-indicator,
+[data-theme="dark"] .sn-input[type="time"]::-webkit-calendar-picker-indicator {
+  filter: invert(1) brightness(1.25) !important;
+  cursor: pointer;
+  opacity: 0.95;
+}
+
+/* High Contrast Dark Theme Text & Section Subheading Overrides */
+[data-theme="dark"] .text-muted {
+  color: #C8C5BD !important;
+}
+
+[data-theme="dark"] .text-secondary {
+  color: #DDD8CE !important;
+}
+
+[data-theme="dark"] .sn-lead,
+[data-theme="dark"] .sn-section-header p,
+[data-theme="dark"] .sn-hero p,
+[data-theme="dark"] .sn-hero-content p,
+[data-theme="dark"] .sn-card-body p,
+[data-theme="dark"] .sn-dash-module > p,
+[data-theme="dark"] .sn-dash-module > p.text-muted {
+  color: #DDD8CE !important;
+}
+
+[data-theme="dark"] .sn-label {
+  color: #EDE8DF !important;
+}
+
+[data-theme="dark"] .badge.bg-light.text-dark {
+  background-color: #262A26 !important;
+  color: #EDE8DF !important;
+  border: 1px solid #3B413B;
+}
+
+/* Auth Brand Logo Switcher */
+.sn-auth-brand .logo-for-dark {
+  display: none;
+}
+[data-theme="dark"] .sn-auth-brand .logo-for-light {
+  display: none;
+}
+[data-theme="dark"] .sn-auth-brand .logo-for-dark {
+  display: inline-block;
+}
+
 .sn-select {
   appearance: none;
   -webkit-appearance: none;

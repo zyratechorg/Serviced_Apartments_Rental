@@ -563,8 +563,17 @@
     $(document).on('click', '[data-toggle-pw]', function () {
       const target = $($(this).data('toggle-pw'));
       if (!target.length) return;
-      const nextType = target.attr('type') === 'password' ? 'text' : 'password';
-      target.attr('type', nextType);
+      const isPw = target.attr('type') === 'password';
+      target.attr('type', isPw ? 'text' : 'password');
+      $(this).html(`<i data-lucide="${isPw ? 'eye-off' : 'eye'}" style="width:16px;height:16px;"></i>`);
+      if (window.lucide) window.lucide.createIcons();
+    });
+
+    $(document).on('click', '.sn-social-btn', function (e) {
+      e.preventDefault();
+      const provider = $(this).find('span').text().trim() || 'Social';
+      const fb = $('#snLoginFeedback, #snRegisterFeedback');
+      fb.html(`<div class="alert alert-info py-2 small mb-2"><strong>${provider} Authentication (Demo):</strong> Simulated single sign-on. You may also proceed with the form fields directly or click "Fill Demo Guest".</div>`);
     });
 
     $('#snFillDemoCreds').on('click', () => {
