@@ -26,11 +26,24 @@
     return 'sn-status-pending';
   }
 
+  const moduleTitles = {
+    overview: 'Overview',
+    reservations: 'My Reservations',
+    book: 'Book a Stay',
+    services: 'Service Requests',
+    payments: 'Payments (Demo Records)',
+    profile: 'My Profile',
+    notifications: 'Notifications'
+  };
+
   function switchModule(moduleName) {
     $('.sn-dash-nav-btn[data-module]').removeClass('is-active');
     $(`.sn-dash-nav-btn[data-module="${moduleName}"]`).addClass('is-active');
     $('.sn-dash-module').removeClass('is-active');
     $(`#mod-${moduleName}`).addClass('is-active');
+
+    const title = moduleTitles[moduleName] || 'Guest Portal';
+    $('#dashTopPageTitle').text(title);
 
     // Close mobile sidebar drawer
     $('#snDashSidebar, #snDashBackdrop').removeClass('is-open');
@@ -131,15 +144,15 @@
         <td>${DATA.formatCurrency(r.amount)}</td>
         <td><span class="sn-status ${statusBadgeClass(r.status)}">${r.status}</span></td>
         <td>
-          <div class="d-flex gap-1 flex-wrap">
-            <button class="btn btn-sm btn-outline-secondary sn-res-view" data-id="${r.id}">Details</button>
+          <div class="sn-table-actions">
+            <button class="sn-table-btn sn-res-view" data-id="${r.id}">Details</button>
             ${
               !r.status.toLowerCase().includes('cancelled') && !r.status.toLowerCase().includes('completed')
-                ? `<button class="btn btn-sm btn-outline-primary sn-res-modify" data-id="${r.id}">Modify</button>
-                   <button class="btn btn-sm btn-outline-danger sn-res-cancel" data-id="${r.id}">Cancel</button>`
+                ? `<button class="sn-table-btn btn-modify sn-res-modify" data-id="${r.id}">Modify</button>
+                   <button class="sn-table-btn btn-cancel sn-res-cancel" data-id="${r.id}">Cancel</button>`
                 : ''
             }
-            <button class="btn btn-sm btn-outline-dark sn-res-receipt" data-id="${r.id}">Receipt</button>
+            <button class="sn-table-btn sn-res-receipt" data-id="${r.id}">Receipt</button>
           </div>
         </td>
       </tr>`
@@ -317,11 +330,11 @@
         <td>${s.reservationId}</td>
         <td><span class="sn-status ${statusBadgeClass(s.status)}">${s.status}</span></td>
         <td>
-          <div class="d-flex gap-1">
-            <button class="btn btn-sm btn-outline-secondary sn-srv-view" data-id="${s.id}">View</button>
+          <div class="sn-table-actions">
+            <button class="sn-table-btn sn-srv-view" data-id="${s.id}">View</button>
             ${
               s.status === 'Submitted' || s.status === 'In Progress'
-                ? `<button class="btn btn-sm btn-outline-danger sn-srv-cancel" data-id="${s.id}">Cancel</button>`
+                ? `<button class="sn-table-btn btn-cancel sn-srv-cancel" data-id="${s.id}">Cancel</button>`
                 : ''
             }
           </div>
@@ -357,9 +370,9 @@
         <td>${DATA.formatCurrency(p.amount)}</td>
         <td><span class="sn-status ${statusBadgeClass(p.status)}">${p.status}</span></td>
         <td>
-          <div class="d-flex gap-1 flex-wrap">
-            <button class="btn btn-sm btn-outline-secondary sn-pay-receipt" data-tx="${p.txId}">View Receipt</button>
-            <button class="btn btn-sm btn-outline-dark sn-pay-download" data-tx="${p.txId}">Sample Invoice</button>
+          <div class="sn-table-actions">
+            <button class="sn-table-btn sn-pay-receipt" data-tx="${p.txId}">View Receipt</button>
+            <button class="sn-table-btn sn-pay-download" data-tx="${p.txId}">Sample Invoice</button>
           </div>
         </td>
       </tr>`

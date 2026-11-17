@@ -29,32 +29,22 @@
           <li class="sn-mag-item"><a href="apartments.html" class="mag-link" data-nav-key="apartments" data-nav-num="04" data-nav-title="Apartments"><svg class="mag-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2" fill="#B99A67" fill-opacity="0.2" stroke="currentColor" stroke-width="1.5"/><path d="M8 9h2m4 0h2M8 13h2m4 0h2M10 20v-4h4v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span data-i18n="nav.apartments">Apartments</span><span class="mag-index">04</span></a></li>
           <li class="sn-mag-item"><a href="pricing.html" class="mag-link" data-nav-key="pricing" data-nav-num="05" data-nav-title="Pricing"><svg class="mag-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9.5" cy="14" r="4.5" fill="#B99A67" fill-opacity="0.28" stroke="currentColor" stroke-width="1.5"/><path d="M13 11l6-6m0 0v3.5M19 5h-3.5" stroke="#B99A67" stroke-width="1.6" stroke-linecap="round"/></svg><span data-i18n="nav.pricing">Pricing</span><span class="mag-index">05</span></a></li>
           <li class="sn-mag-item"><a href="contact.html" class="mag-link is-active" data-nav-key="contact" data-nav-num="06" data-nav-title="Contact"><svg class="mag-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2" fill="#515B4D" fill-opacity="0.18" stroke="currentColor" stroke-width="1.5"/><path d="M4 7l8 6 8-6" stroke="#B99A67" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="nav.contact">Contact</span><span class="mag-index">06</span></a></li>
+          <li class="sn-mag-item"><a href="dashboard.html" class="mag-link" data-nav-key="dashboard" data-nav-num="07" data-nav-title="Dashboard"><svg class="mag-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="7" height="9" fill="#B99A67" fill-opacity="0.22" stroke="currentColor" stroke-width="1.5"/><rect x="14" y="3" width="7" height="5" fill="#515B4D" fill-opacity="0.2" stroke="currentColor" stroke-width="1.5"/><rect x="14" y="12" width="7" height="9" fill="#B99A67" fill-opacity="0.22" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="16" width="7" height="5" fill="#515B4D" fill-opacity="0.2" stroke="currentColor" stroke-width="1.5"/></svg><span data-i18n="nav.dashboard">Dashboard</span><span class="mag-index">07</span></a></li>
         </ul>
       </nav>
       <div class="sn-nav-right">
-        <a href="apartments.html" class="sn-nav-cta" data-i18n="nav.book">Book a stay</a>
-        <a href="login.html" class="sn-circle-icon-btn" title="Guest Portal" aria-label="Guest Portal"><i data-lucide="user" style="width:18px;height:18px;"></i></a>
-        <button id="snDesktopMenuBtn" type="button" class="sn-circle-icon-btn" aria-label="Open menu and preferences" aria-expanded="false"><i data-lucide="menu" style="width:18px;height:18px;"></i></button>
-        <div id="snDesktopPopover" class="sn-desktop-popover" role="menu">
-          <a href="index.html" class="sn-popover-link"><span data-i18n="nav.home1">Home 1 — Editorial</span><i data-lucide="sparkles" style="width:15px;height:15px;color:var(--sn-gold);"></i></a>
-          <a href="home-2.html" class="sn-popover-link"><span data-i18n="nav.home2">Home 2 — Urban Split</span><i data-lucide="layout" style="width:15px;height:15px;color:var(--sn-gold);"></i></a>
-          <div class="sn-popover-divider"></div>
-          <button type="button" class="sn-popover-link" data-theme-toggle><span>Theme: <strong data-theme-label>Dark</strong></span><i data-lucide="moon" style="width:15px;height:15px;"></i></button>
-          <button type="button" class="sn-popover-link" data-dir-toggle><span>Direction: <strong data-dir-label>RTL</strong></span><i data-lucide="arrow-left-right" style="width:15px;height:15px;"></i></button>
-          <div class="sn-popover-divider"></div>
-          <a href="dashboard.html" class="sn-popover-link"><span>Guest Dashboard</span><i data-lucide="layout-dashboard" style="width:15px;height:15px;"></i></a>
-          <a href="login.html" class="sn-popover-link"><span>Guest Login</span><i data-lucide="log-in" style="width:15px;height:15px;"></i></a>
-          <a href="register.html" class="sn-popover-link"><span>Create Account</span><i data-lucide="user-plus" style="width:15px;height:15px;"></i></a>
-        </div>
+        <button type="button" class="sn-circle-icon-btn" data-theme-toggle title="Toggle Dark/Light Mode" aria-label="Toggle Theme">
+          <i data-lucide="moon" style="width:16px;height:16px;"></i>
+        </button>
+        <button type="button" class="sn-circle-icon-btn" data-dir-toggle title="Toggle RTL/LTR" aria-label="Toggle Direction">
+          <i data-lucide="languages" style="width:16px;height:16px;"></i>
+        </button>
+        <a href="apartments.html?book=1" class="sn-btn sn-btn-gold sn-nav-btn" data-i18n="nav.book">Book a Stay</a>
+        <a href="login.html" class="sn-btn sn-btn-outline sn-nav-btn" data-i18n="nav.login">Login</a>
       </div>
       <button id="snHamburger" class="sn-hamburger" type="button" aria-label="Open menu" aria-expanded="false"><i data-lucide="menu" style="width:20px;height:20px;"></i></button>
     </div>
   </header>
-
-  <div id="snMagPreview" class="sn-mag-preview" aria-hidden="true">
-    <img id="snMagPreviewImg" class="sn-mag-preview-img" src="https://images.pexels.com/photos/7314547/pexels-photo-7314547.jpeg?auto=compress&cs=tinysrgb&w=600" alt="">
-    <div class="sn-mag-preview-meta"><span id="snMagPreviewLabel">Contact</span><span id="snMagPreviewNum" class="sn-mag-preview-num">06</span></div>
-  </div>
 
   <div id="snMobileDrawer" class="sn-mobile-drawer" aria-hidden="true">
     <div class="sn-drawer-header">
@@ -68,6 +58,7 @@
       <li><a href="apartments.html" class="sn-drawer-link" data-i18n="nav.apartments">Apartments</a></li>
       <li><a href="pricing.html" class="sn-drawer-link" data-i18n="nav.pricing">Pricing</a></li>
       <li><a href="contact.html" class="sn-drawer-link is-active" data-i18n="nav.contact">Contact</a></li>
+      <li><a href="dashboard.html" class="sn-drawer-link" data-i18n="nav.dashboard">Dashboard</a></li>
     </ul>
     <div class="sn-drawer-controls">
       <div class="sn-drawer-toggles">
@@ -82,22 +73,37 @@
   <!-- HERO -->
   <section class="sn-inner-hero">
     <img src="https://images.pexels.com/photos/7314547/pexels-photo-7314547.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Contemporary apartment building exterior" class="sn-inner-hero-bg">
-    <div class="sn-container">
-      <span class="sn-eyebrow sn-gsap-hero">Concierge &amp; Enquiries</span>
+    <div class="sn-container text-center">
+      <span class="sn-eyebrow sn-gsap-hero justify-content-center">Concierge &amp; Enquiries</span>
       <h1 class="sn-h1 sn-gsap-hero">Let's Make Your Next Stay Easy.</h1>
-      <p class="sn-lead text-light opacity-90 sn-gsap-hero">Reach out for extended stay quotes, corporate arrangements, or guest assistance.</p>
+      <p class="sn-lead text-light opacity-90 sn-gsap-hero mx-auto" style="max-width:680px;">Reach out for extended stay quotes, corporate arrangements, or guest assistance.<br>Our dedicated hospitality desk is on hand to help plan your visit.</p>
     </div>
   </section>
 
   <!-- CONTACT DETAILS CARDS -->
   <section class="sn-section pb-4">
     <div class="sn-container">
-      <div class="sn-card-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));">
-        <div class="sn-card p-4" data-aos="fade-up"><i data-lucide="phone" style="color:var(--sn-gold);width:22px;height:22px;" class="mb-2"></i><h5 class="sn-h3 mb-1">Phone (Sample)</h5><p class="small text-secondary mb-0">+44 20 7946 0800</p></div>
-        <div class="sn-card p-4" data-aos="fade-up" data-aos-delay="50"><i data-lucide="mail" style="color:var(--sn-gold);width:22px;height:22px;" class="mb-2"></i><h5 class="sn-h3 mb-1">Email (Sample)</h5><p class="small text-secondary mb-0">concierge@staynest.demo</p></div>
-        <div class="sn-card p-4" data-aos="fade-up" data-aos-delay="100"><i data-lucide="map-pin" style="color:var(--sn-gold);width:22px;height:22px;" class="mb-2"></i><h5 class="sn-h3 mb-1">Office Address (Sample)</h5><p class="small text-secondary mb-0">24 Brook Street, Mayfair, London W1K 5DG</p></div>
-        <div class="sn-card p-4" data-aos="fade-up" data-aos-delay="150"><i data-lucide="headphones" style="color:var(--sn-gold);width:22px;height:22px;" class="mb-2"></i><h5 class="sn-h3 mb-1">Guest Support</h5><p class="small text-secondary mb-0">24/7 In-Stay Portal Desk</p></div>
-        <div class="sn-card p-4" data-aos="fade-up" data-aos-delay="200"><i data-lucide="clock" style="color:var(--sn-gold);width:22px;height:22px;" class="mb-2"></i><h5 class="sn-h3 mb-1">Working Hours (Sample)</h5><p class="small text-secondary mb-0">Mon – Sun · 08:00 – 22:00 GMT</p></div>
+      <div class="sn-contact-grid">
+        <div class="sn-card p-4 d-flex flex-column justify-content-between h-100 text-center text-sm-start" data-aos="fade-up">
+          <div><i data-lucide="phone" style="color:var(--sn-gold);width:22px;height:22px;" class="mb-2"></i><h5 class="sn-h3 mb-1 fs-6">Phone (Sample)</h5></div>
+          <p class="small text-secondary mb-0">+44 20 7946 0800</p>
+        </div>
+        <div class="sn-card p-4 d-flex flex-column justify-content-between h-100 text-center text-sm-start" data-aos="fade-up" data-aos-delay="50">
+          <div><i data-lucide="mail" style="color:var(--sn-gold);width:22px;height:22px;" class="mb-2"></i><h5 class="sn-h3 mb-1 fs-6">Email (Sample)</h5></div>
+          <p class="small text-secondary mb-0">concierge@staynest.demo</p>
+        </div>
+        <div class="sn-card p-4 d-flex flex-column justify-content-between h-100 text-center text-sm-start" data-aos="fade-up" data-aos-delay="100">
+          <div><i data-lucide="map-pin" style="color:var(--sn-gold);width:22px;height:22px;" class="mb-2"></i><h5 class="sn-h3 mb-1 fs-6">Office Address (Sample)</h5></div>
+          <p class="small text-secondary mb-0">24 Brook St, Mayfair, London</p>
+        </div>
+        <div class="sn-card p-4 d-flex flex-column justify-content-between h-100 text-center text-sm-start" data-aos="fade-up" data-aos-delay="150">
+          <div><i data-lucide="headphones" style="color:var(--sn-gold);width:22px;height:22px;" class="mb-2"></i><h5 class="sn-h3 mb-1 fs-6">Guest Support</h5></div>
+          <p class="small text-secondary mb-0">24/7 In-Stay Portal Desk</p>
+        </div>
+        <div class="sn-card p-4 d-flex flex-column justify-content-between h-100 text-center text-sm-start" data-aos="fade-up" data-aos-delay="200">
+          <div><i data-lucide="clock" style="color:var(--sn-gold);width:22px;height:22px;" class="mb-2"></i><h5 class="sn-h3 mb-1 fs-6">Working Hours (Sample)</h5></div>
+          <p class="small text-secondary mb-0">Mon – Sun · 08:00 – 22:00 GMT</p>
+        </div>
       </div>
     </div>
   </section>
@@ -123,13 +129,13 @@
                   <option>Guest Support</option>
                 </select>
               </div>
-              <div class="col-md-4">
+              <div class="col-md-6">
                 <label class="sn-label" for="ctDest">Destination</label>
                 <select id="ctDest" class="sn-select"><option>London</option><option>Dubai</option><option>New York</option><option>Paris</option></select>
               </div>
-              <div class="col-md-3"><label class="sn-label" for="ctIn">Check-in</label><input type="date" id="ctIn" class="sn-input"></div>
-              <div class="col-md-3"><label class="sn-label" for="ctOut">Check-out</label><input type="date" id="ctOut" class="sn-input"></div>
-              <div class="col-md-2"><label class="sn-label" for="ctGuests">Guests</label><input type="number" id="ctGuests" class="sn-input" min="1" max="8" value="2"></div>
+              <div class="col-md-6"><label class="sn-label" for="ctGuests">Guests</label><input type="number" id="ctGuests" class="sn-input" min="1" max="8" value="2"></div>
+              <div class="col-md-6"><label class="sn-label" for="ctIn">Check-in</label><input type="date" id="ctIn" class="sn-input"></div>
+              <div class="col-md-6"><label class="sn-label" for="ctOut">Check-out</label><input type="date" id="ctOut" class="sn-input"></div>
               <div class="col-12"><label class="sn-label" for="ctMessage">Message</label><textarea id="ctMessage" rows="4" class="sn-textarea" placeholder="Tell us about your preferred residence, neighborhood, or custom pricing needs..." required></textarea></div>
               <div class="col-12" id="snContactFeedback"></div>
               <div class="col-12"><button type="submit" id="ctSubmitBtn" class="sn-btn sn-btn-primary w-100">Send Enquiry</button></div>
@@ -150,12 +156,11 @@
                 <i data-lucide="message-circle" style="width:17px;height:17px;"></i>
                 <span>WhatsApp Enquiry (Demo Link)</span>
               </a>
-              <div class="d-flex gap-3 justify-content-center small text-muted">
-                <a href="#snContactForm" class="sn-footer-link" style="color:var(--text-secondary);">Instagram</a>
-                <span>•</span>
-                <a href="#snContactForm" class="sn-footer-link" style="color:var(--text-secondary);">LinkedIn</a>
-                <span>•</span>
-                <a href="login.html" class="sn-footer-link" style="color:var(--text-secondary);">Guest Portal</a>
+              <div class="d-flex flex-wrap gap-2 justify-content-center pt-2">
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="sn-social-btn" title="LinkedIn"><i data-lucide="linkedin" style="width:16px;height:16px;color:var(--sn-gold);"></i><span>LinkedIn</span></a>
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="sn-social-btn" title="Instagram"><i data-lucide="instagram" style="width:16px;height:16px;color:var(--sn-gold);"></i><span>Instagram</span></a>
+                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="sn-social-btn" title="Facebook"><i data-lucide="facebook" style="width:16px;height:16px;color:var(--sn-gold);"></i><span>Facebook</span></a>
+                <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="sn-social-btn" title="Twitter"><i data-lucide="twitter" style="width:16px;height:16px;color:var(--sn-gold);"></i><span>Twitter</span></a>
               </div>
             </div>
           </div>
@@ -215,9 +220,12 @@
           <h5 class="sn-footer-title">Services &amp; Newsletter</h5>
           <p class="small mb-2" style="color:#C7C3B8;">Sample Contact: concierge@staynest.demo · +44 20 7946 0800</p>
           <p class="small mb-3" style="color:#9D9F98;"><a href="services.html" class="sn-footer-link">Housekeeping · Airport Transfers · Concierge</a></p>
-          <form class="sn-newsletter-form d-flex flex-wrap gap-2 mt-2" novalidate>
-            <input type="email" class="sn-input flex-grow-1" placeholder="Email for demo updates" aria-label="Email address" style="min-width:180px;background:#262926;border-color:#3D423D;color:#F6F3ED;">
-            <button type="submit" class="sn-btn sn-btn-gold px-3">Join</button>
+          <form class="sn-newsletter-form mt-2" novalidate>
+            <div class="sn-newsletter-input-group">
+              <i data-lucide="mail" style="width:18px;height:18px;"></i>
+              <input type="email" class="sn-newsletter-input" placeholder="Email for demo updates" aria-label="Email address" required>
+              <button type="submit" class="sn-newsletter-btn"><span>Join</span> <i data-lucide="arrow-right" style="width:14px;height:14px;"></i></button>
+            </div>
             <div class="sn-newsletter-msg w-100 mt-1"></div>
           </form>
         </div>
@@ -229,6 +237,11 @@
       </div>
     </div>
   </footer>
+
+  <!-- Floating Back to Top Button -->
+  <button id="snBackToTop" class="sn-back-to-top" type="button" aria-label="Back to top" title="Back to top">
+    <i data-lucide="chevron-up" style="width:20px;height:20px;"></i>
+  </button>
 
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

@@ -165,12 +165,33 @@
     }
   }
 
+  function initBackToTop() {
+    const btn = document.getElementById('snBackToTop');
+    if (!btn) return;
+
+    function checkScroll() {
+      if (window.scrollY > 300) {
+        btn.classList.add('is-visible');
+      } else {
+        btn.classList.remove('is-visible');
+      }
+    }
+
+    window.addEventListener('scroll', checkScroll, { passive: true });
+    checkScroll();
+
+    btn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
   function boot() {
     initAOS();
     initGSAPAnimations();
     initThreeAccent('heroThreeCanvas');
     initThreeAccent('hero2ThreeCanvas');
     initSwipers();
+    initBackToTop();
     if (window.lucide && typeof window.lucide.createIcons === 'function') {
       window.lucide.createIcons();
     }

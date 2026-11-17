@@ -25,23 +25,6 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
-    // Desktop right circular menu popover
-    const desktopMenuBtn = document.getElementById('snDesktopMenuBtn');
-    const desktopPopover = document.getElementById('snDesktopPopover');
-    if (desktopMenuBtn && desktopPopover) {
-      desktopMenuBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const isOpen = desktopPopover.classList.toggle('is-open');
-        desktopMenuBtn.setAttribute('aria-expanded', String(isOpen));
-      });
-      document.addEventListener('click', (e) => {
-        if (!desktopPopover.contains(e.target) && !desktopMenuBtn.contains(e.target)) {
-          desktopPopover.classList.remove('is-open');
-          desktopMenuBtn.setAttribute('aria-expanded', 'false');
-        }
-      });
-    }
-
     // Mobile drawer controls (360px, 768px, 1024px)
     const hamburger = document.getElementById('snHamburger');
     const drawer = document.getElementById('snMobileDrawer');
@@ -112,17 +95,6 @@
       const pointerX = e.clientX;
       const pointerY = e.clientY;
 
-      if (previewEl && activeHoverIndex !== -1) {
-        const clampedX = Math.min(Math.max(pointerX - 105, 16), window.innerWidth - 226);
-        gsap.to(previewEl, {
-          x: clampedX,
-          y: 74,
-          duration: 0.42,
-          ease: 'power3.out',
-          overwrite: 'auto'
-        });
-      }
-
       links.forEach((link, idx) => {
         const rect = link.getBoundingClientRect();
         const centerX = rect.left + rect.width / 2;
@@ -169,30 +141,6 @@
       link.addEventListener('mouseenter', () => {
         if (isTouchOrSmall()) return;
         activeHoverIndex = idx;
-
-        const key = link.getAttribute('data-nav-key') || 'home';
-        const num = link.getAttribute('data-nav-num') || '01';
-        const label = link.getAttribute('data-nav-title') || link.textContent.trim();
-
-        if (previewEl && previewImg) {
-          previewImg.src = getPreviewImage(key);
-          previewImg.alt = label;
-          if (previewLabel) previewLabel.textContent = label;
-          if (previewNum) previewNum.textContent = num;
-
-          const rect = link.getBoundingClientRect();
-          const startX = Math.min(Math.max(rect.left + rect.width / 2 - 105, 16), window.innerWidth - 226);
-
-          gsap.set(previewEl, { x: startX, y: 84, visibility: 'visible' });
-          gsap.to(previewEl, {
-            opacity: 1,
-            scale: 1,
-            y: 74,
-            duration: 0.32,
-            ease: 'power3.out',
-            overwrite: 'auto'
-          });
-        }
       });
 
       link.addEventListener('mouseleave', () => {
@@ -214,19 +162,6 @@
           overwrite: 'auto'
         });
       });
-
-      if (previewEl) {
-        gsap.to(previewEl, {
-          opacity: 0,
-          scale: 0.88,
-          y: 84,
-          duration: 0.24,
-          ease: 'power2.in',
-          onComplete: () => {
-            if (activeHoverIndex === -1) previewEl.style.visibility = 'hidden';
-          }
-        });
-      }
     });
   }
 

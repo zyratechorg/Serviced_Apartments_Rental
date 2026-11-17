@@ -405,11 +405,13 @@
   min-height: 52vh;
   display: flex;
   align-items: center;
-  padding-top: calc(76px + 3rem);
-  padding-bottom: 4rem;
+  justify-content: center;
+  text-align: center;
+  padding-top: calc(76px + 3.5rem);
+  padding-bottom: 4.5rem;
   color: #F6F3ED;
   overflow: hidden;
-  background-color: #1D201D;
+  background-color: #151715;
 }
 
 .sn-inner-hero-bg {
@@ -425,13 +427,26 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(20, 22, 20, 0.42) 0%, rgba(20, 22, 20, 0.72) 100%);
+  background: linear-gradient(180deg, rgba(20, 22, 20, 0.42) 0%, rgba(20, 22, 20, 0.75) 100%);
   z-index: 0;
 }
 
 .sn-inner-hero .sn-container {
   position: relative;
   z-index: 1;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sn-inner-hero .sn-eyebrow {
+  margin-inline: auto;
+}
+
+.sn-inner-hero .sn-lead {
+  max-width: 720px;
+  margin-inline: auto;
 }
 
 /* Comparison Table (About & Pricing) */

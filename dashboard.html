@@ -54,30 +54,28 @@
     <div class="sn-dash-main">
       <!-- Top Navigation -->
       <header class="sn-dash-topbar">
-        <div class="d-flex align-items-center gap-2">
+        <div class="d-flex align-items-center gap-3">
           <button id="snDashDrawerToggle" type="button" class="btn btn-sm btn-outline-secondary sn-dash-menu-toggle" aria-label="Open menu">
             <i data-lucide="menu" style="width:18px;height:18px;"></i>
           </button>
-          <span class="sn-badge sn-badge-gold">Guest Portal · Demo Mode</span>
+          <h1 id="dashTopPageTitle" class="sn-dash-page-title">Overview</h1>
         </div>
 
         <div class="d-flex align-items-center gap-2 gap-sm-3">
-          <button type="button" class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1" data-theme-toggle>
-            <i data-lucide="moon" style="width:15px;height:15px;"></i>
-            <span class="d-none d-md-inline" data-theme-label>Dark</span>
+          <button type="button" class="sn-circle-icon-btn" data-theme-toggle title="Toggle Dark/Light Mode" aria-label="Toggle Theme">
+            <i data-lucide="moon" style="width:16px;height:16px;"></i>
           </button>
-          <button type="button" class="btn btn-sm btn-outline-secondary" data-dir-toggle>
-            <span data-dir-label>RTL</span>
+          <button type="button" class="sn-circle-icon-btn" data-dir-toggle title="Toggle RTL/LTR" aria-label="Toggle Direction">
+            <i data-lucide="languages" style="width:16px;height:16px;"></i>
           </button>
-          <button type="button" class="btn btn-sm btn-outline-secondary position-relative" data-go-module="notifications" aria-label="Notifications">
+          <button type="button" class="sn-circle-icon-btn position-relative" data-go-module="notifications" title="Notifications" aria-label="Notifications">
             <i data-lucide="bell" style="width:16px;height:16px;"></i>
             <span id="dashNotifBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill" style="background:var(--sn-gold);color:#151715;font-size:0.65rem;">2</span>
           </button>
-          <div class="d-flex align-items-center gap-2">
+          <div class="d-flex align-items-center gap-2 ps-1">
             <img id="dashTopUserAvatar" src="https://images.pexels.com/photos/37148308/pexels-photo-37148308.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Guest avatar" class="sn-avatar-sm">
             <span id="dashTopUserName" class="small fw-semibold d-none d-sm-inline">Daniel Mercer</span>
           </div>
-          <button id="dashTopLogoutBtn" type="button" class="btn btn-sm btn-outline-danger d-none d-md-inline-flex">Logout</button>
         </div>
       </header>
 
@@ -151,13 +149,12 @@
             <button type="button" class="sn-btn sn-btn-primary py-2 px-3" data-go-module="book">+ New Demo Booking</button>
           </div>
 
-          <div class="sn-table-wrap mb-4 d-none d-md-block">
+          <div class="sn-table-wrap mb-4">
             <table class="sn-table">
               <thead><tr><th>Booking ID</th><th>Apartment</th><th>Location</th><th>Check-in</th><th>Check-out</th><th>Guests</th><th>Amount (Demo)</th><th>Status</th><th>Actions</th></tr></thead>
               <tbody id="resTableBody"></tbody>
             </table>
           </div>
-          <div id="resCardsWrap" class="sn-card-grid d-md-none"></div>
         </section>
 
         <!-- MODULE 3: BOOK A STAY -->
